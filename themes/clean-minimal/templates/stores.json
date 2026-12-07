@@ -1,0 +1,24 @@
+{
+  "layout": "theme",
+  "mainArea": "stores.sections",
+  "areas": {
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "stores.sections": [
+      {
+        "type": "store-picker",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{% comment %} Why shop here (design: Everyday Value footer.above): up to 4 short promises. {% endcomment %}
+{% assign items = settings.items %}
+{% if items == blank %}{% assign items = '' | split: '' %}{% endif %}
+{% if items.size > 0 %}
+<section class="cs-wrap cs-promises" aria-label="{{ settings.heading | default: 'Why shop here' }}">
+  {% for w in items limit: 4 %}
+  <div class="cs-promise"><span class="cs-promise__mark" aria-hidden="true">{{ forloop.index }}</span><span><b>{{ w.title }}</b>{% if w.text %}<span>{{ w.text }}</span>{% endif %}</span></div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Why shop here",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Promise",
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Title"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+{
+  "layout": "theme",
+  "mainArea": "product.sections",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Festival favourites in store \u00b7 Free pickup in 2 hours"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "product.sections": [
+      {
+        "type": "product-main",
+        "settings": {}
+      },
+      {
+        "type": "product-reviews",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

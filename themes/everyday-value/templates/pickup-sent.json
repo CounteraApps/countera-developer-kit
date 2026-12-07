@@ -1,0 +1,25 @@
+{
+  "layout": "theme",
+  "mainArea": "pickup.sections",
+  "areas": {
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "pickup.sections": [
+      {
+        "type": "pickup-sent",
+        "settings": {}
+      }
+    ],
+    "checkout.thank_you": [],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

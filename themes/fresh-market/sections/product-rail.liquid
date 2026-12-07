@@ -1,0 +1,80 @@
+{% comment %} Product rail. settings.source: deals (live promotions at this store), category (settings.category = department slug)
+   or manual (settings.skus). Category / manual items are loaded by the renderer into rails[block.id]. {% endcomment %}
+{% assign items = '' | split: '' %}
+{% if settings.source == 'deals' %}{% assign items = home.deals %}{% elsif block.id and rails[block.id] %}{% assign items = rails[block.id] %}{% endif %}
+{% if items.size > 0 %}
+<section class="cs-wrap cs-rail" aria-labelledby="rail-{{ block.id | default: settings.source }}">
+  {% if settings.allLink %}{% assign all_href = settings.allLink %}{% elsif settings.source == 'deals' %}{% assign all_href = '/deals' %}{% elsif settings.source == 'category' and settings.category %}{% assign all_href = '/collections/' | append: settings.category %}{% else %}{% assign all_href = '' %}{% endif %}
+  <div class="cs-rail__head">
+    <h2 id="rail-{{ block.id | default: settings.source }}">{{ settings.heading }}{% if settings.endsAt %} <span class="cs-rail__ends" data-countdown="{{ settings.endsAt }}" data-ended="Ended" aria-live="off">Ends {{ settings.endsAt | date: '%b %-d' }}</span>{% endif %}</h2>
+    {% if all_href != '' %}<a class="cs-rail__all" href="{{ all_href | url }}">{{ settings.allText | default: 'See all' }}</a>{% endif %}
+  </div>
+  <ul class="cs-rail__list">
+    {% for p in items %}{% render 'product-card', p: p, return_to: return_to, link_store: link_store, three_d_url: three_d_url, look: look %}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product rail",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Weekend deals"
+    },
+    {
+      "id": "source",
+      "type": "select",
+      "label": "Products",
+      "default": "deals",
+      "options": [
+        {
+          "value": "deals",
+          "label": "On deal"
+        },
+        {
+          "value": "category",
+          "label": "From a department"
+        },
+        {
+          "value": "popular",
+          "label": "Popular"
+        },
+        {
+          "value": "skus",
+          "label": "Hand-picked"
+        }
+      ]
+    },
+    {
+      "id": "category",
+      "type": "collection",
+      "label": "Department"
+    },
+    {
+      "id": "skus",
+      "type": "text",
+      "label": "SKUs (comma separated)"
+    },
+    {
+      "id": "endsAt",
+      "type": "datetime",
+      "label": "Ends at (shows “Ends in …” next to the heading)"
+    },
+    {
+      "id": "allText",
+      "type": "text",
+      "label": "“See all” link text",
+      "default": "See all"
+    },
+    {
+      "id": "allLink",
+      "type": "url",
+      "label": "“See all” goes to (empty = deals page or the department)"
+    }
+  ]
+}
+{% endschema %}

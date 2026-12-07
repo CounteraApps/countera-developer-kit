@@ -1,0 +1,32 @@
+{
+  "layout": "theme",
+  "mainArea": "departments.sections",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Lowest price, every day · Free pickup · Prices for your store"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ],
+    "departments.sections": [
+      {
+        "type": "departments-list",
+        "settings": {}
+      }
+    ]
+  }
+}

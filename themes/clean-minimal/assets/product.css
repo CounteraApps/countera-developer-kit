@@ -1,0 +1,54 @@
+/* Product page only (design: Desktop · Product page, Phone · Product page). */
+.cs-pp__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:12px}
+.cs-pp__gallery{display:flex;gap:12px;position:sticky;top:12px}
+.cs-pp__thumbs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cs-pp__thumbs a{display:block;width:72px;height:72px;border-radius:14px;overflow:hidden;border:2px solid var(--line,#E6E0D4);background:#fff}
+.cs-pp__thumbs img{width:100%;height:100%;object-fit:contain}
+.cs-pp__photos{flex:1;position:relative;aspect-ratio:1;border-radius:24px;background:color-mix(in srgb,var(--brand) 8%,#fff);overflow:hidden;display:flex;scroll-snap-type:x mandatory;overflow-x:auto;scrollbar-width:none}
+.cs-pp__photos img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;background:#fff}
+.cs-pp__photos .cs-product__noimg{flex:none;width:100%;height:100%;display:grid;place-items:center;font-size:96px}
+.cs-pp__deal{position:absolute;left:16px;top:16px;font-size:14px;font-weight:800;background:var(--accent,#F0B429);color:#1D1B17;padding:5px 10px;border-radius:8px}
+.cs-pp__brand{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-text)}
+.cs-pp__buy h1{font-size:40px;line-height:1.05;margin:6px 0}
+.cs-pp__sub{margin:0 0 16px;color:#5E574B}.cs-pp__sub a{color:inherit;font-weight:600}
+.cs-pp__price{display:flex;align-items:baseline;gap:10px;margin:0}.cs-pp__price b{font-size:36px}.cs-pp__price span{color:#6B6355;font-size:15px}
+.cs-pp__member{display:flex;flex-direction:column;gap:2px;margin:12px 0 0;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand-text)}
+.cs-pp__member b{font-size:18px}.cs-pp__member span{font-size:13px}.cs-pp__member a{color:inherit;font-weight:700}
+.cs-pp__facts{list-style:none;margin:18px 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.cs-pp__facts li{display:flex;align-items:center;gap:10px}
+.cs-pp__facts li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--brand) 12%,#fff) center/14px no-repeat}
+.cs-pp__facts .cs-pp__fact--ok::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6B45' stroke-width='3'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")}
+.cs-pp__facts .cs-pp__fact--low::before{background-color:#FDF1D8}.cs-pp__facts .cs-pp__fact--out::before{background-color:#FDE3E1}
+.cs-pp__facts .cs-pp__fact--aisle::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6B45' stroke-width='2.5'%3E%3Cpath d='M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z'/%3E%3C/svg%3E")}
+.cs-pp__facts .cs-pp__fact--snap::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6B45' stroke-width='2.5'%3E%3Crect x='3' y='6' width='18' height='12' rx='2'/%3E%3C/svg%3E")}
+.cs-pp__facts .cs-pp__fact--pickup::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6B45' stroke-width='2.5'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 8v4l3 2'/%3E%3C/svg%3E")}
+.cs-pp__facts a{color:var(--brand-text);font-weight:600}
+.cs-pp__actions{display:flex;gap:10px;align-items:center}
+.cs-pp__add{flex:1;display:flex;gap:10px;align-items:center;margin:0}
+.cs-pp__qty{display:flex;align-items:center;border:1.5px solid #D6CFC0;border-radius:999px;background:#fff;padding:3px}
+.cs-pp__qty button{width:42px;height:42px;border-radius:50%;border:0;background:#F3EFE6;font-size:22px;font-weight:700;color:#1D1B17;cursor:pointer}
+.cs-pp__qty input{width:44px;border:0;text-align:center;font:inherit;font-size:17px;font-weight:700;background:transparent;-moz-appearance:textfield}
+.cs-pp__qty input::-webkit-inner-spin-button,.cs-pp__qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cs-pp__weight{font:inherit;font-weight:600;min-height:50px;border-radius:999px;border:1.5px solid #D6CFC0;padding:0 14px;background:#fff}
+.cs-pp__cta{flex:1;min-height:52px;border:0;border-radius:999px;background:var(--brand);color:var(--on-brand);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.cs-pp__cta-price{display:none}
+.cs-pp__save button{width:52px;height:52px;border-radius:50%;border:1.5px solid #D6CFC0;background:#fff;display:grid;place-items:center;cursor:pointer;fill:none;color:#1D1B17}
+.cs-pp__save button[aria-pressed="true"]{fill:#B42318;color:#B42318}
+.cs-pp__about{margin-top:22px;border-top:1px solid var(--line,#E6E0D4);padding-top:14px}
+.cs-pp__about summary{font-weight:800;font-size:17px;cursor:pointer;min-height:36px}
+.cs-pp__about p{color:#3D372E;line-height:1.55}
+.cs-reviews{margin-top:48px}
+.cs-reviews__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;list-style:none;padding:0}
+.cs-reviews__list li{background:#fff;border:1px solid var(--line,#E6E0D4);border-radius:18px;padding:16px}
+@media (max-width:760px){
+.cs-pp__grid{grid-template-columns:1fr;gap:16px}.cs-pp__gallery{position:static;margin:0 -16px}.cs-pp__thumbs{display:none}
+.cs-pp__photos{border-radius:0}.cs-pp__buy h1{font-size:28px}.cs-pp__price b{font-size:30px}
+.cs-pp__actions{position:fixed;left:0;right:0;bottom:64px;z-index:18;background:#fff;border-top:1px solid var(--line,#E6E0D4);padding:10px 16px;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.cs-pp__save{display:none}.cs-pp__cta-price{display:inline}.cs-product{padding-bottom:96px}
+.cs-search-page .cs-crumbs,.cs-pp .cs-crumbs{display:none}}
+.cs-pp .cs-pp__save{position:static;margin:0}.cs-pp .cs-pp__save button{position:static;box-shadow:none}
+.cs-reviews__write>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #1D1B17;font-weight:700;cursor:pointer;list-style:none}.cs-reviews__write>summary::-webkit-details-marker{display:none}
+
+/* no photo: a short placeholder, not a page-tall empty square */
+.cs-pp__photos:has(.cs-product__noimg){aspect-ratio:auto;height:clamp(160px,30vw,300px)}
+.cs-pp__photos:has(.cs-product__noimg) .cs-product__noimg{font-size:72px}

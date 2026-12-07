@@ -1,0 +1,76 @@
+{% comment %} All departments (phone "Categories" tab and the "All" chip; also a desktop page). Each department opens to its
+   sub-departments; a filter box narrows the list as you type. Styles live here so only this page loads them. {% endcomment %}
+<section class="cs-wrap cs-depts" aria-labelledby="depts-h">
+  <style nonce="{{ nonce }}">
+    .cs-depts{padding-top:16px;padding-bottom:32px}
+    .cs-depts h1{margin:4px 0 12px;font-size:26px}
+    .cs-depts__find{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line,#E3E6EA);border-radius:14px;padding:0 12px;margin-bottom:14px}
+    .cs-depts__find input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:12px 0;outline:none;min-width:0}
+    .cs-depts__list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+    .cs-depts__dept{background:#fff;border:1px solid var(--line,#E3E6EA);border-radius:16px;overflow:hidden}
+    .cs-depts__dept>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:60px;cursor:pointer}
+    .cs-depts__dept>summary::-webkit-details-marker{display:none}
+    .cs-depts__mark{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand-text);overflow:hidden}
+    .cs-depts__mark img{width:100%;height:100%;object-fit:cover}
+    .cs-depts__name{flex:1;font-weight:700;font-size:16px}
+    .cs-depts__count{font-size:13px;color:#6B6355}
+    .cs-depts__chev{transition:transform .15s;color:#6B6355}
+    .cs-depts__dept[open] .cs-depts__chev{transform:rotate(90deg)}
+    .cs-depts__body{padding:0 14px 14px}
+    .cs-depts__all{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 14px;border-radius:12px;background:var(--brand);color:var(--on-brand);font-weight:800;text-decoration:none;margin-bottom:10px}
+    .cs-depts__subs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .cs-depts__subs>li>a{display:flex;align-items:center;min-height:48px;padding:6px 12px;border-radius:12px;background:#F4F5F7;color:inherit;text-decoration:none;font-weight:600;font-size:14px;line-height:1.25}
+    .cs-depts__subs ul{list-style:none;margin:4px 0 0;padding:0 4px;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}
+    .cs-depts__subs ul a{color:#5E574B}
+    .cs-depts__none{color:#6B6355}
+    @media (min-width:900px){.cs-depts__list{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.cs-depts__dept>summary{pointer-events:none}.cs-depts__chev{display:none}}
+  </style>
+  <h1 id="depts-h">All departments</h1>
+  {% if nav.items.size > 6 %}
+  <label class="cs-depts__find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="cs-sr">Find a department</span><input type="search" placeholder="Find a department" data-dept-find autocomplete="off"></label>
+  {% endif %}
+  {% if nav.items.size > 0 %}
+  <ul class="cs-depts__list">
+    {% for d in nav.items %}
+    <li data-dept-name="{{ d.name | downcase }}{% for c in d.children %} {{ c.name | downcase }}{% endfor %}">
+      <details class="cs-depts__dept"{% if nav.items.size <= 3 %} open{% endif %}>
+        <summary>
+          <span class="cs-depts__mark" aria-hidden="true">{% if d.imageUrl %}<img src="{{ d.imageUrl | image_url: 120 }}" alt="" width="44" height="44" loading="lazy">{% else %}{{ d.name | initial }}{% endif %}</span>
+          <span class="cs-depts__name">{{ d.name }}{% if d.children.size > 0 %}<br><span class="cs-depts__count">{{ d.children.size }} {% if d.children.size == 1 %}section{% else %}sections{% endif %}</span>{% endif %}</span>
+          <svg class="cs-depts__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </summary>
+        <div class="cs-depts__body">
+          <a class="cs-depts__all" href="{{ '/collections/' | append: d.slug | url }}">Shop all {{ d.name }}<span aria-hidden="true">→</span></a>
+          {% if d.children.size > 0 %}
+          <ul class="cs-depts__subs">
+            {% for c in d.children %}<li><a href="{{ '/collections/' | append: c.slug | url }}">{{ c.name }}</a>{% if c.children.size > 0 %}<ul>{% for g in c.children limit: 6 %}<li><a href="{{ '/collections/' | append: g.slug | url }}">{{ g.name }}</a></li>{% endfor %}</ul>{% endif %}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="cs-depts__none" data-dept-none hidden>No department matches that.</p>
+  {% if nav.items.size > 6 %}
+  <script nonce="{{ nonce }}">
+    (function () {
+      var box = document.querySelector('[data-dept-find]'), none = document.querySelector('[data-dept-none]');
+      if (!box) return;
+      box.addEventListener('input', function () {
+        var q = box.value.trim().toLowerCase(), shown = 0;
+        document.querySelectorAll('[data-dept-name]').forEach(function (li) {
+          var hit = !q || li.getAttribute('data-dept-name').indexOf(q) >= 0;
+          li.hidden = !hit; if (hit) shown++;
+          if (q && hit) li.querySelector('details').open = true;
+        });
+        none.hidden = shown > 0;
+      });
+    })();
+  </script>
+  {% endif %}
+  {% else %}
+  <p class="cs-depts__none">This store hasn't set up its departments yet.</p>
+  {% endif %}
+</section>

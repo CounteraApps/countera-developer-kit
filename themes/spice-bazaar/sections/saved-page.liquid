@@ -1,0 +1,11 @@
+<section class="cs-wrap cs-listpage">
+  <h1>Saved for later</h1>
+  {% if home.saved.size > 0 %}
+    <ul class="cs-grid">{% for p in home.saved %}{% render 'product-card', p: p, return_to: '/saved', link_store: link_store, three_d_url: three_d_url, look: look %}{% endfor %}</ul>
+  {% elsif home.savedCount > 0 %}
+    <p class="cs-note">The items you saved are not sold at this store right now.</p>
+  {% else %}
+    <p class="cs-note">Nothing saved yet. Tap the heart on any product to keep it here.</p>
+    <p><a class="cs-btn" href="{{ '/' | url }}">Start shopping</a></p>
+  {% endif %}
+</section>

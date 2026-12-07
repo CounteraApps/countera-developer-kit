@@ -1,0 +1,20 @@
+<section class="cs-wrap cs-rich"><h2>{{ settings.heading }}</h2><p>{{ settings.text }}</p></section>
+
+{% schema %}
+{
+  "name": "Text",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Text"
+    }
+  ]
+}
+{% endschema %}

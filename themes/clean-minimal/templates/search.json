@@ -1,0 +1,32 @@
+{
+  "layout": "theme",
+  "mainArea": "search.sections",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Free pickup \u00b7 ready in 2 hours"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "search.sections": [
+      {
+        "type": "search-results",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+<div class="cs-wrap cs-ffoot">
+  <div><b class="cs-ffoot__name">{{ store.name }}</b><p>{% if here.address %}{{ here.address }}<br>{% endif %}{{ settings.about | default: 'Order online, pick up in store in 2 hours.' }}</p></div>
+  <div><b>Shop</b><ul><li><a href="{{ '/deals' | url }}">Deals</a></li>{% for d in nav.items limit: 3 %}<li><a href="{{ '/collections/' | append: d.slug | url }}">{{ d.name }}</a></li>{% endfor %}{% if three_d_url %}<li><a href="{{ three_d_url }}">3D store</a></li>{% endif %}</ul></div>
+  <div><b>Help</b><ul><li><a href="{{ '/cart' | url }}">Pickup list</a></li><li><a href="{{ '/stores' | url }}">Choose your store</a></li></ul></div>
+  <div><b>Rewards</b><ul><li><a href="{{ '/account/sign-in' | url }}">Join the club</a></li><li><a href="{{ '/account' | url }}">Your rewards</a></li></ul></div>
+</div>
+<div class="cs-wrap cs-ffoot__base">&copy; {{ store.name }} · {{ 'footer.powered' | t }}{% if settings.privacyUrl %} · <a href="{{ settings.privacyUrl | url }}">Privacy</a>{% endif %} <button type="button" class="cs-linkbtn" data-consent-open hidden>Cookie settings</button></div>

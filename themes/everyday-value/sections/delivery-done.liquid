@@ -1,0 +1,23 @@
+{% comment %} After a delivery order is placed: the order number, what was charged, what happens next. {% endcomment %}
+<section class="cs-wrap cs-done" aria-labelledby="done-h">
+  <div class="cs-done__hero">
+    <span class="cs-done__tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span>
+    <h1 id="done-h">Thank you — your order is placed</h1>
+    <p>{{ here.name | default: store.name }} is getting it ready for delivery.</p>
+  </div>
+  <div class="cs-done__code">
+    <span>Order number</span>
+    <b>{{ delivery.orderNumber }}</b>
+    <small>Keep this for any questions</small>
+  </div>
+  <dl class="cs-done__facts">
+    <div><dt>Charged</dt><dd>{{ delivery.total | money }}</dd></div>
+    {% if delivery.deliveryLabel != blank %}<div><dt>Delivery</dt><dd>{{ delivery.deliveryLabel }}</dd></div>{% endif %}
+  </dl>
+  <ol class="cs-done__next" aria-label="What happens next">
+    <li><b>The store packs your order</b><span>If something is out, they call the number you gave.</span></li>
+    <li><b>It's on its way</b><span>Delivered to the address you entered.</span></li>
+  </ol>
+  {% area 'checkout.thank_you' %}
+  <div class="cs-done__actions"><a class="cs-done__primary" href="{{ '/' | url }}">Keep shopping</a></div>
+</section>

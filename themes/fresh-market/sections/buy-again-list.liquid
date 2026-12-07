@@ -1,0 +1,2 @@
+{%- comment -%} Cards for the "Buy it again" block, loaded per shopper (private). {%- endcomment -%}
+{%- for p in home.again -%}{% render 'product-card', p: p, return_to: '/', link_store: link_store, three_d_url: three_d_url, look: look %}{%- endfor -%}

@@ -1,0 +1,24 @@
+{
+  "layout": "theme",
+  "mainArea": "delivery.sections",
+  "areas": {
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ],
+    "delivery.sections": [
+      {
+        "type": "delivery-done",
+        "settings": {}
+      }
+    ]
+  }
+}

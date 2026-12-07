@@ -1,0 +1,27 @@
+{% comment %} Shop by brand: brand names the admin lists; each opens a search for that brand at the shopper's store. {% endcomment %}
+{% assign brands = settings.brands | default: '' | split: ',' %}
+{% if brands.size > 0 %}
+<section class="cs-wrap cs-brands" aria-labelledby="brands-{{ block.id | default: 'b' }}">
+  <h2 id="brands-{{ block.id | default: 'b' }}">{{ settings.heading | default: 'Shop by brand' }}</h2>
+  <ul>{% for b in brands limit: 18 %}{% assign n = b | strip %}{% if n != '' %}<li><a href="{{ '/search?q=' | append: n | url }}">{{ n }}</a></li>{% endif %}{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Shop by brand",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Shop by brand"
+    },
+    {
+      "id": "brands",
+      "type": "text",
+      "label": "Brands (comma separated)"
+    }
+  ]
+}
+{% endschema %}

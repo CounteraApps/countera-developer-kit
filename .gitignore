@@ -1,0 +1,6 @@
+node_modules/
+target/
+*.zip
+packages/cli/renderer/
+packages/cli/themes/
+.DS_Store

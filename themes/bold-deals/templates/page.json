@@ -1,0 +1,19 @@
+{
+  "layout": "theme",
+  "mainArea": "page.sections",
+  "areas": {
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "page.sections": [],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

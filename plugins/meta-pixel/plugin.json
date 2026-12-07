@@ -1,0 +1,11 @@
+{
+  "id": "meta-pixel",
+  "name": "Meta pixel",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "pixel",
+  "consent": "marketing",
+  "origins": { "script": ["https://connect.facebook.net"], "connect": ["https://www.facebook.com"] },
+  "settings": [{ "key": "pixelId", "label": "Pixel ID", "pattern": "^[0-9]{10,20}$", "example": "123456789012345" }],
+  "loader": { "evergreen": "vendor tag changes without notice; cannot be hash-pinned (SRI)", "src": "https://connect.facebook.net/en_US/fbevents.js", "init": "fbq" }
+}

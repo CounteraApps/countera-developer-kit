@@ -1,0 +1,8 @@
+{
+  "name": "fresh-market",
+  "displayName": "Fresh Market",
+  "version": "0.1.0",
+  "apiVersion": "2027-01",
+  "description": "Countera default theme: big photo banners, produce first, warm cream ground.",
+  "settings": { "brandColor": "#1F6B45", "accentColor": "#F0B429", "ground": "#FAF7F0", "radius": "14px" }
+}

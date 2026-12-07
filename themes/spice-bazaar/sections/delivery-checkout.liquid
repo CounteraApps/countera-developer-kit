@@ -1,0 +1,73 @@
+{% comment %} Delivery checkout (D6): address → delivery option + card → place order. Pickup stays on the list page. {% endcomment %}
+<section class="cs-wrap cs-listpage cs-checkout">
+  <p class="cs-crumbs"><a href="{{ '/cart' | url }}">← Back to your cart</a></p>
+  <h1>Delivery checkout</h1>
+  <ol class="cs-steps" aria-label="Checkout steps">
+    <li{% if delivery.step != 'pay' %} aria-current="step"{% else %} class="is-done"{% endif %}><span>1</span>Address</li>
+    <li{% if delivery.step == 'pay' %} aria-current="step"{% endif %}><span>2</span>Delivery &amp; payment</li>
+    <li><span>3</span>Done</li>
+  </ol>
+  {% if delivery.error %}<p class="cs-note cs-note--error" role="alert">{{ delivery.error }}</p>{% endif %}
+  {% if delivery.empty %}
+    <p class="cs-note">Your list is empty. <a href="{{ '/' | url }}">Start shopping</a></p>
+  {% else %}
+  <details class="cs-checkout__mini">
+    <summary><span>Your cart · {{ cart.itemCount }} {% if cart.itemCount == 1 %}item{% else %}items{% endif %}</span><b>{{ cart.total | money }}</b></summary>
+    <ul class="cs-checkout__lines">{% for l in cart.lines %}<li><span>{% if l.weight %}{{ l.weight }} lb{% else %}{{ l.quantity }} ×{% endif %} {{ l.name }}</span><b>{{ l.lineTotal | money }}</b></li>{% endfor %}</ul>
+  </details>
+  <div class="cs-checkout__grid">
+    <div>
+      {% assign f = delivery.form %}
+      {% if delivery.step == 'pay' %}
+      <form method="post" action="{{ '/checkout/delivery/place' | url }}" class="cs-slot">
+        <h2>Deliver to</h2>
+        <p class="cs-checkout__addr">{{ f.name }}<br>{{ f.street }}{% if f.street2 != blank %}, {{ f.street2 }}{% endif %}<br>{{ f.city }}, {{ f.state }} {{ f.postalCode }}<br>{{ f.phone }}</p>
+        {% assign keys = 'name,street,street2,city,state,postalCode,phone,email' | split: ',' %}{% for k in keys %}<input type="hidden" name="{{ k }}" value="{{ f[k] }}">{% endfor %}
+        <a class="cs-link" href="{{ '/checkout/delivery' | url }}">Change address</a>
+        <fieldset class="cs-checkout__rates"><legend><h2>Delivery</h2></legend>
+          {% for r in delivery.rates %}
+          <label class="cs-rate"><input type="radio" name="rate" value="{{ r.code }}"{% if forloop.first or delivery.rate == r.code %} checked{% endif %} required>
+            <span><b>{{ r.label }}</b>{% if r.minDays != nil %}<small>{% if r.minDays == r.maxDays %}{{ r.minDays }} day{% if r.minDays != 1 %}s{% endif %}{% else %}{{ r.minDays }}–{{ r.maxDays }} days{% endif %}</small>{% endif %}</span>
+            <strong class="cs-rate__pay">{% if r.amount == 0 %}Free{% else %}{{ r.amount | money }}{% endif %}{% if r.total %}<small>Total {{ r.total | money }}</small>{% endif %}</strong></label>
+          {% endfor %}
+        </fieldset>
+        <fieldset><legend><h2>Pay by card</h2></legend>
+          {% if delivery.testMode %}
+          <p class="cs-note">Test mode — no money moves. Pick a test card.</p>
+          <label class="cs-rate"><input type="radio" name="payment_token" value="tok_test_approve_visa" checked><span><b>Test Visa · approves</b></span></label>
+          <label class="cs-rate"><input type="radio" name="payment_token" value="tok_test_decline_card"><span><b>Test card · declines</b></span></label>
+          {% else %}
+          <div data-payment-fields></div>
+          <input type="hidden" name="payment_token" value="" data-payment-token>
+          <p class="cs-note">Your card is entered on the payment provider's secure form; the store never sees the number.</p>
+          {% endif %}
+        </fieldset>
+        <button type="submit" class="cs-drawer__go cs-checkout__go">Place order</button>
+        <p class="cs-note">You pay the total for your list and delivery; the store confirms by phone if anything is out.</p>
+      </form>
+      {% else %}
+      <form method="post" action="{{ '/checkout/delivery/options' | url }}" class="cs-slot">
+        <h2>Delivery address</h2>
+        <label for="d-name">Full name</label><input id="d-name" name="name" autocomplete="name" required maxlength="80" value="{{ f.name }}">
+        <label for="d-street">Street address</label><input id="d-street" name="street" autocomplete="address-line1" required maxlength="120" value="{{ f.street }}">
+        <label for="d-street2">Apartment, suite (optional)</label><input id="d-street2" name="street2" autocomplete="address-line2" maxlength="120" value="{{ f.street2 }}">
+        <div class="cs-checkout__row">
+          <span><label for="d-city">City</label><input id="d-city" name="city" autocomplete="address-level2" required maxlength="60" value="{{ f.city }}"></span>
+          <span><label for="d-state">State</label><input id="d-state" name="state" autocomplete="address-level1" required maxlength="2" autocapitalize="characters" value="{{ f.state }}" placeholder="CA"></span>
+          <span><label for="d-zip">ZIP</label><input id="d-zip" name="postalCode" autocomplete="postal-code" inputmode="numeric" required maxlength="10" value="{{ f.postalCode }}"></span>
+        </div>
+        <label for="d-phone">Phone (the store calls if something is out)</label><input id="d-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" value="{{ f.phone }}">
+        <label for="d-email">Email for the receipt (optional)</label><input id="d-email" name="email" type="email" autocomplete="email" maxlength="120" value="{{ f.email }}">
+        <button type="submit" class="cs-checkout__go">See delivery options</button>
+      </form>
+      {% endif %}
+    </div>
+    <aside class="cs-cart__summary">
+      <h2>Your cart</h2>
+      <ul class="cs-checkout__lines">{% for l in cart.lines %}<li><span>{% if l.weight %}{{ l.weight }} lb{% else %}{{ l.quantity }} ×{% endif %} {{ l.name }}</span><b>{{ l.lineTotal | money }}</b></li>{% endfor %}</ul>
+      <dl><div class="cs-cart__grand"><dt>Items</dt><dd>{{ cart.total | money }}</dd></div></dl>
+      <p class="cs-note">Delivery and tax are added on the next step.</p>
+    </aside>
+  </div>
+  {% endif %}
+</section>

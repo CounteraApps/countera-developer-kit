@@ -1,0 +1,43 @@
+/* Delivery checkout + "list sent" / "order placed" pages only. */
+.cs-done{max-width:640px;padding-top:24px;padding-bottom:40px}
+.cs-done__hero{text-align:center}
+.cs-done__tick{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--brand) 14%,#fff);color:var(--brand-text)}
+.cs-done__hero h1{font-size:26px;line-height:1.15;margin:14px 0 6px}
+.cs-done__hero p{margin:0;color:#5E574B}
+.cs-done__code{display:flex;flex-direction:column;align-items:center;gap:2px;margin:22px 0;padding:18px;border-radius:20px;border:2px dashed color-mix(in srgb,var(--brand) 45%,#fff);background:#fff}
+.cs-done__code span{font-size:13px;font-weight:700;color:#6B6355;text-transform:uppercase;letter-spacing:.06em}
+.cs-done__code b{font-size:40px;letter-spacing:.12em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cs-done__code small{color:#6B6355}
+.cs-done__facts{margin:0;background:#fff;border:1px solid var(--line,#E6E0D4);border-radius:18px;padding:4px 16px}
+.cs-done__facts>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line,#E6E0D4)}
+.cs-done__facts>div:first-child{border-top:0}
+.cs-done__facts dt{font-weight:700;color:#6B6355;font-size:14px}.cs-done__facts dd{margin:0;font-weight:600}
+.cs-done__facts dd span{font-weight:400;font-size:13px;color:#6B6355}.cs-done__facts a{color:var(--brand-text);font-weight:700}
+.cs-done__next{list-style:none;counter-reset:n;margin:18px 0;padding:0;display:grid;gap:10px}
+.cs-done__next li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;column-gap:12px}
+.cs-done__next li::before{content:counter(n);grid-row:1/span 2;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-weight:800;font-size:14px}
+.cs-done__next b{font-size:15px}.cs-done__next span{font-size:13px;color:#6B6355}
+.cs-done__actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cs-done__primary,.cs-done__secondary{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none}
+.cs-done__primary{background:var(--brand);color:var(--on-brand)}.cs-done__secondary{border:1.5px solid currentColor;color:inherit}
+.cs-steps{list-style:none;display:flex;gap:8px;margin:6px 0 18px;padding:0;font-size:14px;font-weight:700;color:#6B6355}
+.cs-steps li{display:flex;align-items:center;gap:6px}.cs-steps li+li::before{content:"";width:22px;height:2px;background:var(--line,#E6E0D4);margin-right:4px}
+.cs-steps span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;font-size:12px}
+.cs-steps [aria-current="step"]{color:var(--brand-text)}.cs-steps [aria-current="step"] span{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.cs-steps .is-done span{background:color-mix(in srgb,var(--brand) 14%,#fff);border-color:transparent}
+.cs-checkout__mini{display:none}
+.cs-cartbar{display:none!important}
+@media (max-width:760px){
+.cs-checkout{padding-bottom:120px}
+.cs-steps{font-size:12px}.cs-steps li+li::before{width:10px}
+.cs-checkout__mini{display:block;background:#fff;border:1px solid var(--line,#E6E0D4);border-radius:14px;margin-bottom:14px}
+.cs-checkout__mini summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;font-weight:700;cursor:pointer}
+.cs-checkout__mini .cs-checkout__lines{padding:0 14px 12px;margin:0}
+.cs-checkout__grid .cs-cart__summary{display:none}
+.cs-checkout__go{position:fixed;left:16px;right:16px;bottom:76px;z-index:19;min-height:52px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.cs-done__hero h1{font-size:22px}.cs-done__code b{font-size:32px}
+}
+
+/* phone: checkout pages keep the search but drop shop/3D switch and aisle chips */
+@media (max-width:760px){.cs-vh__mode,.cs-fh__mode,.cs-nav,.cs-fnav{display:none}}
+.cs-rate__pay{display:flex;flex-direction:column;align-items:flex-end;text-align:right;white-space:nowrap}.cs-rate__pay small{font-weight:600}

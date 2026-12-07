@@ -1,0 +1,13 @@
+{
+  "name": "spice-bazaar",
+  "displayName": "Spice Bazaar",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "description": "Warm spice colours, festival-ready banners, aisles by cuisine.",
+  "settings": {
+    "brandColor": "#9C2F14",
+    "accentColor": "#E8A317",
+    "ground": "#FFF6EC",
+    "radius": "18px"
+  }
+}

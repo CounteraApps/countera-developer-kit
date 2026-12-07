@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>ai.countera</groupId>
+  <artifactId>apps-sdk</artifactId>
+  <version>1.0.0</version>
+  <name>Countera Apps SDK</name>
+  <description>Interfaces for Countera apps: ERP actions, admin cards, jobs, events, payments, delivery rates and WebAssembly functions.</description>
+  <url>https://developers.countera.ai</url>
+  <licenses><license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url></license></licenses>
+  <developers><developer><organization>Artha Retail Solutions Corporation</organization><organizationUrl>https://countera.ai</organizationUrl></developer></developers>
+  <scm><url>https://github.com/CounteraApps/countera-developer-kit</url><connection>scm:git:https://github.com/CounteraApps/countera-developer-kit.git</connection></scm>
+  <properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-source-plugin</artifactId><version>3.3.1</version>
+      <executions><execution><id>sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-javadoc-plugin</artifactId><version>3.10.1</version>
+      <configuration><doclint>none</doclint></configuration>
+      <executions><execution><id>javadoc</id><goals><goal>jar</goal></goals></execution></executions></plugin>
+  </plugins></build>
+  <profiles><profile><id>release</id><build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-gpg-plugin</artifactId><version>3.2.7</version>
+      <executions><execution><id>sign</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions></plugin>
+    <plugin><groupId>org.sonatype.central</groupId><artifactId>central-publishing-maven-plugin</artifactId><version>0.6.0</version>
+      <extensions>true</extensions><configuration><publishingServerId>central</publishingServerId></configuration></plugin>
+  </plugins></build></profile></profiles>
+</project>

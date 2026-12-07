@@ -1,0 +1,32 @@
+{
+  "layout": "theme",
+  "mainArea": "departments.sections",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Hot deals every week · Lowest prices in town"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ],
+    "departments.sections": [
+      {
+        "type": "departments-list",
+        "settings": {}
+      }
+    ]
+  }
+}

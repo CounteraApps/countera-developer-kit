@@ -1,0 +1,11 @@
+<section class="cs-wrap cs-search-page">
+  <h1>This week's deals</h1>
+  {% if home.deals.size > 0 %}
+    <p class="cs-note">{{ home.deals.size }} offers at {{ store.name }}. Prices for your store.</p>
+    <ul class="cs-grid">
+      {% for p in home.deals %}{% render 'product-card', p: p, return_to: return_to, link_store: link_store, three_d_url: three_d_url, look: look %}{% endfor %}
+    </ul>
+  {% else %}
+    <p class="cs-note">No deals at this store right now — new offers start every week. <a href="{{ '/' | url }}">Keep shopping</a></p>
+  {% endif %}
+</section>

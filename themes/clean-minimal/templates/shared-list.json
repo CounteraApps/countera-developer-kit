@@ -1,0 +1,24 @@
+{
+  "layout": "theme",
+  "mainArea": "list.sections",
+  "areas": {
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "list.sections": [
+      {
+        "type": "shared-list",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

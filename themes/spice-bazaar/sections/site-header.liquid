@@ -1,0 +1,31 @@
+{% comment %} Fresh Market header (design board "Desktop · Home"): logo, "Pickup at" store button, pill search,
+   Shop online ⇄ 3D toggle, sign in, cart pill; below, department pills (order/names/links from CRM → Online Store → Menu). {% endcomment %}
+<div class="cs-wrap cs-fh">
+  <a class="cs-fh__logo" href="{{ '/' | url }}">{% if look.logoUrl %}<img src="{{ look.logoUrl }}" alt="{{ store.name }}" height="40">{% else %}<span class="cs-fh__mark" aria-hidden="true">{{ store.name | initial }}</span><span class="cs-fh__name">{{ store.name }}</span>{% endif %}</a>
+  <a class="cs-fh__loc" href="{{ '/stores' | url }}"><small>Pickup at</small><b>{{ here.name | default: settings.storeLabel | default: store.name }} ▾</b></a>
+  <form class="cs-fh__search cs-search" role="search" action="{{ '/search' | url }}">
+    {% if link_store %}<input type="hidden" name="store" value="{{ link_store }}">{% endif %}
+    <label class="cs-sr" for="q">{{ 'header.search' | t }}</label>
+    <input id="q" name="q" type="search" placeholder="Search products, brands, recipes" value="{{ search.terms | default: collection.filters.q }}">
+    <button type="button" class="cs-scan-btn" data-scan hidden aria-label="Scan a barcode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M12 8v8M16 8v8"/></svg></button>
+    <button type="submit" class="cs-fh__go" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </form>
+  {% if three_d_url %}
+  <div class="cs-fh__mode cs-mode" role="group" aria-label="How to shop">
+    <span aria-current="page">Shop online</span>
+    <a href="{{ three_d_url }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>Walk the store 3D</a>
+  </div>
+  {% endif %}
+  <a class="cs-fh__account cs-saved-link" href="{{ '/saved' | url }}" aria-label="Saved for later"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.7 5c2 0 3.4 1.1 4.3 2.4h2C13.9 6.1 15.3 5 17.3 5c3.4 0 5.5 3.4 4.2 6.7C19.5 16.4 12 21 12 21z"/></svg><span>Saved</span></a>
+  <a class="cs-fh__account" data-shopper href="{{ '/account/sign-in' | url }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sign in</a>
+  <form method="post" action="{{ '/account/sign-out' | url }}" data-sign-out hidden><button type="submit" class="cs-link">Sign out</button></form>
+  <a class="cs-fh__cart" href="{{ '/cart' | url }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Cart <b class="cs-count" data-cart-count hidden></b></a>
+</div>
+{% if nav.items.size > 0 or nav.links.size > 0 %}
+<nav class="cs-fnav" id="departments" aria-label="Departments">
+  <ul class="cs-wrap">
+    {% for l in nav.links %}<li><a class="cs-fnav__link" href="{{ l.href | url }}">{{ l.label }}</a></li>{% endfor %}
+    {% for d in nav.items %}<li><a href="{{ '/collections/' | append: d.slug | url }}">{{ d.name }}</a></li>{% endfor %}
+  </ul>
+</nav>
+{% endif %}

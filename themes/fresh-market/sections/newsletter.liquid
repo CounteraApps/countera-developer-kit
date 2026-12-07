@@ -1,0 +1,48 @@
+{% comment %} Newsletter sign-up (R6) → CRM. settings.heading, settings.text, settings.buttonText. Posts to /newsletter; the
+  answer comes back as ?newsletter=ok|invalid|busy|error. Hidden "website" field is a bot trap. {% endcomment %}
+<section class="cs-wrap cs-newsletter" id="newsletter" aria-labelledby="newsletter-{{ block.id }}">
+  <div>
+    <h2 id="newsletter-{{ block.id }}">{{ settings.heading | default: 'Get the weekly deals' }}</h2>
+    <p class="cs-note">{{ settings.text | default: 'One email a week with offers at your store. Unsubscribe any time.' }}</p>
+  </div>
+  {% if newsletter_status == 'ok' %}
+    <p class="cs-newsletter__done" role="status">Thanks — you're on the list. Check your inbox for this week's deals.</p>
+  {% else %}
+  <form class="cs-newsletter__form" method="post" action="{{ '/newsletter' | url }}">
+    <input type="hidden" name="return_to" value="{{ return_to }}">
+    <label class="cs-newsletter__trap" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <label>First name <input type="text" name="first_name" maxlength="60" autocomplete="given-name"></label>
+    <label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+    <label class="cs-newsletter__consent"><input type="checkbox" name="consent" value="1" required> Email me offers from {{ store.name }}.</label>
+    <button type="submit" class="cs-btn">{{ settings.buttonText | default: 'Sign me up' }}</button>
+    {% if newsletter_status == 'invalid' %}<p class="cs-newsletter__err" role="alert">Check your email address and tick the box.</p>{% endif %}
+    {% if newsletter_status == 'busy' %}<p class="cs-newsletter__err" role="alert">Too many tries — please try again later.</p>{% endif %}
+    {% if newsletter_status == 'error' %}<p class="cs-newsletter__err" role="alert">We couldn't sign you up just now — please try again.</p>{% endif %}
+  </form>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter sign-up",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Get the weekly deals"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Text"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button text",
+      "default": "Sign me up"
+    }
+  ]
+}
+{% endschema %}

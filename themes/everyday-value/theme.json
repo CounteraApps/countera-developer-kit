@@ -1,0 +1,8 @@
+{
+  "name": "everyday-value",
+  "displayName": "Everyday Value",
+  "version": "0.1.0",
+  "apiVersion": "2027-01",
+  "description": "Value-mart layout: location first, an All categories mega menu, savings on every card.",
+  "settings": { "brandColor": "#1B4FBF", "accentColor": "#E85D04", "ground": "#EEF2F6", "radius": "12px", "font": "nunito", "corners": "soft" }
+}

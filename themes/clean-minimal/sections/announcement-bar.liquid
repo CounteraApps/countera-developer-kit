@@ -1,0 +1,15 @@
+<p class="cs-announce">{{ look.announcement | default: settings.text }}</p>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text",
+      "default": "Pickup in 2 hours"
+    }
+  ]
+}
+{% endschema %}

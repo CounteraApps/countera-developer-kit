@@ -1,0 +1,98 @@
+{
+  "layout": "theme",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "highlight": "Free pickup",
+          "text": "· ready in 2 hours · prices for your store",
+          "linkText": "See this week's deals",
+          "link": "/deals"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "home.sections": [
+      {
+        "type": "hero",
+        "sort": 1,
+        "settings": {
+          "slides": [
+            {
+              "eyebrow": "THIS WEEKEND ONLY",
+              "heading": "Festival pantry, stocked for less",
+              "subheading": "Rice, dals, ghee and sweets — weekend prices end Sunday night.",
+              "buttonText": "Shop the deals",
+              "buttonLink": "/deals",
+              "background": "#1F6B45"
+            },
+            {
+              "eyebrow": "MEMBERS SAVE MORE",
+              "heading": "Join free, see member prices on every shelf",
+              "buttonText": "Join the club",
+              "buttonLink": "/account/sign-in",
+              "background": "#F0B429"
+            },
+            {
+              "eyebrow": "FRESH TODAY",
+              "heading": "Mangoes, okra and curry leaves just in",
+              "buttonText": "Shop produce",
+              "buttonLink": "/search?q=fresh",
+              "background": "#E9E1F5"
+            }
+          ]
+        }
+      },
+      {
+        "type": "category-tiles",
+        "sort": 2,
+        "settings": {
+          "heading": "Shop by aisle"
+        }
+      },
+      {
+        "type": "product-rail",
+        "sort": 3,
+        "id": "deals",
+        "settings": {
+          "source": "deals",
+          "heading": "Weekend deals"
+        }
+      },
+      {
+        "type": "product-rail",
+        "sort": 4,
+        "id": "popular",
+        "settings": {
+          "source": "popular",
+          "heading": "Popular this week"
+        }
+      },
+      {
+        "type": "store-3d",
+        "sort": 5,
+        "settings": {}
+      },
+      {
+        "type": "buy-again",
+        "id": "again",
+        "settings": {
+          "heading": "Buy it again"
+        },
+        "sort": 6
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "crisp",
+  "name": "Crisp chat",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "embed",
+  "consent": "functional",
+  "origins": {
+    "script": ["https://client.crisp.chat"],
+    "connect": ["https://client.crisp.chat", "wss://client.relay.crisp.chat", "https://storage.crisp.chat"],
+    "frame": ["https://game.crisp.chat"],
+    "style": ["https://client.crisp.chat"],
+    "font": ["https://client.crisp.chat"]
+  },
+  "settings": [
+    { "key": "websiteId", "label": "Website ID", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", "example": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d" }
+  ],
+  "loader": { "evergreen": "vendor widget changes without notice; cannot be hash-pinned (SRI)", "src": "https://client.crisp.chat/l.js", "init": "crisp" }
+}

@@ -1,0 +1,16 @@
+<section class="cs-wrap cs-stores">
+  <h1>Choose your store</h1>
+  <p class="cs-note">Prices, deals and stock are for the store you pick.</p>
+  <ul class="cs-store-list">
+    {% for s in stores %}
+    <li class="cs-store{% if s.id == store.storeId %} is-current{% endif %}">
+      <div><strong>{{ s.name }}</strong>{% if s.address %}<br><span class="cs-note">{{ s.address }}</span>{% endif %}</div>
+      {% if s.id == store.storeId %}<span class="cs-store__current">Your store</span>{% else %}
+      <form method="post" action="{{ '/stores/pick' | url }}">
+        <input type="hidden" name="store_id" value="{{ s.id }}">
+        <button type="submit" class="cs-btn" aria-label="Shop at {{ s.name }}">Shop here</button>
+      </form>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>

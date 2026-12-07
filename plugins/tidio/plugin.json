@@ -1,0 +1,19 @@
+{
+  "id": "tidio",
+  "name": "Tidio chat",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "embed",
+  "consent": "functional",
+  "origins": {
+    "script": ["https://code.tidio.co", "https://widget-v4.tidiochat.com"],
+    "connect": ["https://*.tidio.co", "wss://*.tidio.co", "https://*.tidiochat.com", "wss://*.tidiochat.com"],
+    "frame": ["https://*.tidio.co", "https://*.tidiochat.com"],
+    "style": ["https://*.tidiochat.com"],
+    "font": ["https://*.tidiochat.com"]
+  },
+  "settings": [
+    { "key": "publicKey", "label": "Public key", "pattern": "^[a-z0-9]{32}$", "example": "abcdefghijklmnopqrstuvwxyz012345" }
+  ],
+  "loader": { "evergreen": "vendor widget changes without notice; cannot be hash-pinned (SRI)", "src": "https://code.tidio.co/{publicKey}.js", "init": "tidio" }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "plausible",
+  "name": "Plausible Analytics",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "pixel",
+  "consent": "analytics",
+  "worker": "pixel/plausible.js",
+  "events": ["page_viewed", "product_viewed", "search_submitted", "added_to_cart"],
+  "origins": { "connect": ["https://plausible.io"] },
+  "settings": [
+    { "key": "domain", "label": "Site domain as added in Plausible", "pattern": "^[a-z0-9][a-z0-9.-]{1,252}$", "example": "shop.acme-foods.com" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ga4",
+  "name": "Google Analytics 4",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "pixel",
+  "consent": "analytics",
+  "origins": { "script": ["https://www.googletagmanager.com"], "connect": ["https://www.google-analytics.com", "https://region1.google-analytics.com"] },
+  "settings": [{ "key": "measurementId", "label": "Measurement ID", "pattern": "^G-[A-Z0-9]{4,12}$", "example": "G-ABC123XYZ" }],
+  "loader": { "evergreen": "vendor tag changes without notice; cannot be hash-pinned (SRI)", "src": "https://www.googletagmanager.com/gtag/js?id={measurementId}", "init": "gtag" }
+}

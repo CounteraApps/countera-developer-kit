@@ -1,0 +1,13 @@
+{
+  "name": "bold-deals",
+  "displayName": "Bold Deals",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "description": "Loud and value-first: big prices, deal badges everywhere, savings up top.",
+  "settings": {
+    "brandColor": "#C1121F",
+    "accentColor": "#FFD60A",
+    "ground": "#FFF8E7",
+    "radius": "10px"
+  }
+}

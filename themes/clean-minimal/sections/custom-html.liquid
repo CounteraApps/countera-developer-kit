@@ -1,0 +1,50 @@
+{% comment %}
+  Custom HTML (R4): whatever an editor pastes is shown inside a sandboxed frame — its own opaque origin (no
+  same-origin, no forms, no popups to the store), so it can never touch the store page, cookies or the cart.
+  The frame may run exactly one script: ours (nonce-pinned by the frame's own CSP), which reports the content
+  height so the frame fits it. Scripts and inline handlers in the pasted HTML are blocked by that CSP.
+  srcdoc is escaped by Liquid's default escaping.
+{% endcomment %}
+{% capture doc %}<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; media-src https:; style-src 'unsafe-inline' https:; font-src https: data:; frame-src https:; script-src 'nonce-{{ nonce }}'"><base target="_blank"><style>html,body{margin:0;font-family:system-ui,sans-serif}</style></head><body>{{ settings.html | raw }}<script nonce="{{ nonce }}">(function(){var last=0;function s(){var h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;parent.postMessage({csFrame:"{{ block.id }}",height:h},"*");}}addEventListener("load",s);if(window.ResizeObserver){new ResizeObserver(s).observe(document.body);}setTimeout(s,50);})();</script></body></html>{% endcapture %}
+<section class="cs-wrap cs-custom">
+  <iframe class="cs-custom__frame" data-cs-frame="{{ block.id }}" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy" title="{{ settings.title | default: 'Custom content' }}"
+    style="height:{{ settings.height | default: 240 | at_most: 1200 | at_least: 40 }}px"
+    srcdoc="{{ doc }}"></iframe>
+  {% if settings.autoHeight != false %}
+  <script nonce="{{ nonce }}">(function(){var f=document.querySelector('[data-cs-frame="{{ block.id }}"]');if(!f)return;addEventListener("message",function(e){if(e.source!==f.contentWindow||!e.data||e.data.csFrame!=="{{ block.id }}")return;var h=Number(e.data.height);if(h>=40&&h<=4000)f.style.height=h+"px";});})();</script>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Custom HTML",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title (for screen readers)",
+      "default": "Custom content"
+    },
+    {
+      "id": "html",
+      "type": "textarea",
+      "label": "HTML"
+    },
+    {
+      "id": "autoHeight",
+      "type": "checkbox",
+      "label": "Fit the frame to the content",
+      "default": true
+    },
+    {
+      "id": "height",
+      "type": "range",
+      "label": "Height (px)",
+      "min": 40,
+      "max": 1200,
+      "step": 10,
+      "default": 240
+    }
+  ]
+}
+{% endschema %}

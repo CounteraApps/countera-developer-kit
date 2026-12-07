@@ -1,0 +1,156 @@
+{
+  "layout": "theme",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Lowest price, every day · Free pickup · Prices for your store"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "home.sections": [
+      {
+        "type": "hero",
+        "sort": 1,
+        "settings": {
+          "slides": [
+            {
+              "eyebrow": "EVERY DAY, NOT JUST SALE DAYS",
+              "heading": "Daily savings, guaranteed.",
+              "subheading": "Pantry staples below the regular price, the whole year.",
+              "buttonText": "SHOP NOW",
+              "buttonLink": "/deals",
+              "background": "#FFE2C4"
+            },
+            {
+              "eyebrow": "PICKUP IN 2 HOURS",
+              "heading": "Order online, pick up today.",
+              "subheading": "Your store's prices, ready at the counter.",
+              "buttonText": "START SHOPPING",
+              "buttonLink": "/search",
+              "background": "#E8EEF9"
+            },
+            {
+              "eyebrow": "MEMBERS SAVE MORE",
+              "heading": "Join free, pay member prices.",
+              "subheading": "Member prices on hundreds of items, every visit.",
+              "buttonText": "JOIN NOW",
+              "buttonLink": "/account/sign-in",
+              "background": "#EAF6EF"
+            }
+          ]
+        }
+      },
+      {
+        "type": "buy-again",
+        "id": "again",
+        "settings": {
+          "heading": "Buy it again"
+        },
+        "sort": 2
+      },
+      {
+        "type": "category-tiles",
+        "sort": 3,
+        "settings": {
+          "heading": "Popular categories"
+        }
+      },
+      {
+        "type": "collection-cards",
+        "sort": 4,
+        "settings": {
+          "cards": [
+            {
+              "title": "This week's savings",
+              "text": "Everything on offer at your store",
+              "cta": "Shop the savings",
+              "link": "/deals",
+              "background": "#E8EEF9"
+            },
+            {
+              "title": "Festival needs",
+              "text": "Sweets, pooja items and gifting packs",
+              "cta": "Shop the collection",
+              "link": "/search?q=sweets",
+              "background": "#FFF1E6"
+            },
+            {
+              "title": "Home cleaning",
+              "text": "Bulk packs at the lowest price",
+              "cta": "Shop the collection",
+              "link": "/search?q=clean",
+              "background": "#EAF6EF"
+            }
+          ]
+        }
+      },
+      {
+        "type": "product-rail",
+        "sort": 5,
+        "id": "deals",
+        "settings": {
+          "source": "deals",
+          "heading": "Biggest savings this week"
+        }
+      },
+      {
+        "type": "product-rail",
+        "sort": 6,
+        "id": "popular",
+        "settings": {
+          "source": "popular",
+          "heading": "Popular right now"
+        }
+      },
+      {
+        "type": "banner",
+        "sort": 7,
+        "settings": {
+          "heading": "Stock up and save",
+          "text": "Bigger packs, lower price per pound.",
+          "buttonText": "Browse",
+          "buttonLink": "/search?q=lb",
+          "background": "#FFF1E6"
+        }
+      },
+      {
+        "type": "promises",
+        "sort": 8,
+        "settings": {
+          "items": [
+            {
+              "title": "Lowest prices",
+              "text": "Every day, not just sale days"
+            },
+            {
+              "title": "Ready in 2 hours",
+              "text": "Free pickup at your store"
+            },
+            {
+              "title": "Store prices online",
+              "text": "What you see is what you pay"
+            },
+            {
+              "title": "Easy returns",
+              "text": "At the counter, no questions"
+            }
+          ]
+        }
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

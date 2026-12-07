@@ -1,0 +1,30 @@
+<p class="cs-announce">{% if settings.highlight %}<b class="cs-announce__lead">{{ settings.highlight }}</b> {% endif %}{{ look.announcement | default: settings.text }}{% if settings.linkText and settings.link %} <a class="cs-announce__link" href="{{ settings.link | url }}">{{ settings.linkText }}</a>{% endif %}</p>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "id": "highlight",
+      "type": "text",
+      "label": "Highlighted words at the start (e.g. Free pickup)"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text",
+      "default": "Pickup in 2 hours"
+    },
+    {
+      "id": "linkText",
+      "type": "text",
+      "label": "Link text (e.g. See this week's flyer)"
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link goes to"
+    }
+  ]
+}
+{% endschema %}

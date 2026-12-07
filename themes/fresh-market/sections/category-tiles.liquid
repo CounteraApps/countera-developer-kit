@@ -1,0 +1,27 @@
+<section class="cs-wrap cs-fcats">
+  <h2>{{ settings.heading }}</h2>
+  <ul class="cs-tiles">
+    {% if nav.items.size > 0 %}
+      {% comment %} same departments, order and names as the store menu (CRM → Online Store → Menu) {% endcomment %}
+      {% for c in nav.items limit: 12 %}<li><a href="{{ '/collections/' | append: c.slug | url }}"><span class="cs-tile__mark cs-tile__mark--{{ forloop.index | modulo: 8 }}" aria-hidden="true">{% assign pic = home.tilePics[c.slug] %}{% if pic %}<img src="{{ pic | image_url: 240 }}" alt="" loading="lazy" width="120" height="120">{% else %}{{ c.name | initial }}{% endif %}</span><span>{{ c.name }}</span></a></li>{% endfor %}
+    {% elsif menu.size > 0 %}
+      {% for c in menu limit: 12 %}<li><a href="{{ '/collections/' | append: c.slug | url }}">{{ c.name }}</a></li>{% endfor %}
+    {% else %}
+      {% for c in settings.categories %}<li><a href="{{ '/search?q=' | append: c.title | url }}">{{ c.title }}</a></li>{% endfor %}
+    {% endif %}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by aisle",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Shop by aisle"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+/* Cart page only (design: Desktop · Cart + pickup slot, Phone · Cart + pickup slot). */
+.cs-slots__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.cs-slots__head h2{margin:0}
+.cs-slots__head a{font-size:14px;font-weight:700;color:var(--brand-text)}
+.cs-slots__form{position:relative;margin:12px 0 4px}
+.cs-slots__d{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.cs-slots__tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.cs-slots__tabs label{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line,#D6CFC0);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.cs-slots__d:focus-visible~.cs-slots__tabs{outline:2px solid var(--brand);outline-offset:2px}
+.cs-slots__panels{border:0;margin:0;padding:0;min-width:0}
+.cs-slots__p{display:none;flex-wrap:wrap;gap:8px}
+.cs-slots__chip{position:relative}
+.cs-slots__chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.cs-slots__chip span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:84px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line,#D6CFC0);background:#fff;font-weight:600;font-size:14px}
+.cs-slots__chip input:checked+span{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand-text);font-weight:800}
+.cs-slots__chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.cs-cartpage__alts{display:flex;gap:18px;margin:12px 0 0;font-size:14px;font-weight:700}.cs-cartpage__alts a{color:var(--brand-text)}
+.cs-sendbar{display:none}
+.cs-slots__d1:checked~.cs-slots__tabs label[for="slot-day-1"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.cs-slots__d1:checked~.cs-slots__panels .cs-slots__p1{display:flex}.cs-slots__d2:checked~.cs-slots__tabs label[for="slot-day-2"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.cs-slots__d2:checked~.cs-slots__panels .cs-slots__p2{display:flex}.cs-slots__d3:checked~.cs-slots__tabs label[for="slot-day-3"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.cs-slots__d3:checked~.cs-slots__panels .cs-slots__p3{display:flex}.cs-slots__d4:checked~.cs-slots__tabs label[for="slot-day-4"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.cs-slots__d4:checked~.cs-slots__panels .cs-slots__p4{display:flex}.cs-slots__d5:checked~.cs-slots__tabs label[for="slot-day-5"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.cs-slots__d5:checked~.cs-slots__panels .cs-slots__p5{display:flex}.cs-slots__d6:checked~.cs-slots__tabs label[for="slot-day-6"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.cs-slots__d6:checked~.cs-slots__panels .cs-slots__p6{display:flex}.cs-slots__d7:checked~.cs-slots__tabs label[for="slot-day-7"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.cs-slots__d7:checked~.cs-slots__panels .cs-slots__p7{display:flex}
+@media (max-width:760px){
+.cs-cartpage{padding-bottom:150px}
+.cs-cl{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px}.cs-cartpage__links .cs-cartpage__share{display:none}
+.cs-cl__img{width:56px;height:56px;border-radius:12px}.cs-cl__img img,.cs-cl__img span{width:56px;height:56px}
+.cs-cl__name{font-size:15px;font-weight:700;line-height:1.25}
+.cs-cl__meta,.cs-cl__unit{font-size:12px}
+.cs-cl__actions{margin-top:8px;gap:8px}
+.cs-cl__remove{font-size:0;gap:0;padding:8px}
+.cs-cl__img{grid-column:1;grid-row:1 / span 2}.cs-cl__info{grid-column:2;grid-row:1 / span 2;min-width:0}.cs-cl__total{grid-column:3;grid-row:1;text-align:right;font-size:15px}
+.cs-slots__p{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.cs-slots__chip{flex:none}.cs-slots__chip span{white-space:nowrap}.cs-cl__total{flex-direction:column;align-items:flex-end;gap:2px}.cs-slots{scroll-margin-top:12px}
+.cs-sumcard__send .cs-cartpage__cta{display:none}
+.cs-cartpage__bar,.cs-cartbar{display:none!important}
+.cs-sendbar{display:flex;flex-direction:column;align-items:stretch;gap:4px;position:fixed;left:0;right:0;bottom:64px;z-index:19;background:#fff;border-top:1px solid var(--line,#E6E0D4);padding:10px 16px 8px;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.cs-sendbar__btn{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--brand);color:var(--on-brand);font:inherit;font-weight:800;font-size:16px;text-decoration:none}
+.cs-sendbar__btn:disabled{opacity:.55}
+.cs-sendbar span{text-align:center;font-size:12px;color:#6B6355}}
+
+/* phone: checkout pages keep the search but drop shop/3D switch and aisle chips */
+@media (max-width:760px){.cs-vh__mode,.cs-fh__mode,.cs-nav,.cs-fnav{display:none}}

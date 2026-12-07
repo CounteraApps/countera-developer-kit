@@ -1,0 +1,14 @@
+{
+  "name": "countera-developer-kit",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm test --workspaces --if-present"
+  }
+}

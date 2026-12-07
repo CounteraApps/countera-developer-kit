@@ -1,0 +1,57 @@
+{% comment %} Collection tiles (design: Everyday Value "Collections"): up to 4 cards, each a title, a line of text,
+   a button and a link (store path or https), on the colour the admin picks. {% endcomment %}
+{% assign cards = settings.cards %}
+{% if cards == blank %}{% assign cards = '' | split: '' %}{% endif %}
+{% if cards.size > 0 %}
+<section class="cs-wrap cs-colls" aria-label="{{ settings.heading | default: 'Collections' }}">
+  {% for c in cards limit: 4 %}
+  <a class="cs-colcard" href="{{ c.link | default: '/' | url }}" style="background:{{ c.background | color: '#E8EEF9' }}">
+    <span><b>{{ c.title }}</b>{% if c.text %}<span>{{ c.text }}</span>{% endif %}</span>
+    <span class="cs-colcard__cta">{{ c.cta | default: 'Shop now' }}</span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collection tiles",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Tile",
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Title"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Text"
+        },
+        {
+          "id": "cta",
+          "type": "text",
+          "label": "Button text",
+          "default": "Shop now"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        },
+        {
+          "id": "background",
+          "type": "color",
+          "label": "Background",
+          "default": "#E8EEF9"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

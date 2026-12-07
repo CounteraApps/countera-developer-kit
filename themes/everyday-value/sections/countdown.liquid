@@ -1,0 +1,49 @@
+{% comment %} Countdown (R3). settings.heading, settings.endsAt (ISO date-time, e.g. 2026-12-24T18:00:00-08:00),
+   settings.link / settings.linkText, settings.endedText. Server renders the end date (works without JS and in
+   the cached page); countdown.js turns it into "2 d 4 h 10 min" and swaps to endedText when it passes. {% endcomment %}
+{% if settings.endsAt %}
+<section class="cs-wrap cs-countdown" aria-label="{{ settings.heading | default: 'Countdown' }}">
+  <div>
+    <h2 class="cs-countdown__title">{{ settings.heading | default: 'Ends soon' }}</h2>
+    <p class="cs-countdown__left" data-countdown="{{ settings.endsAt }}" data-ended="{{ settings.endedText | default: 'This offer has ended' }}" aria-live="off">Ends {{ settings.endsAt | date: '%b %-d' }}</p>
+  </div>
+  {% if settings.link and settings.linkText %}<a class="cs-btn" href="{{ settings.link | url }}">{{ settings.linkText }}</a>{% endif %}
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Countdown",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Sale ends in"
+    },
+    {
+      "id": "endsAt",
+      "type": "datetime",
+      "label": "Ends at"
+    },
+    {
+      "id": "linkText",
+      "type": "text",
+      "label": "Link text",
+      "default": "Shop the sale"
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link",
+      "default": "/search"
+    },
+    {
+      "id": "endedText",
+      "type": "text",
+      "label": "Text after it ends",
+      "default": "This sale has ended"
+    }
+  ]
+}
+{% endschema %}

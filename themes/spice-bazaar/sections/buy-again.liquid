@@ -1,0 +1,20 @@
+{% comment %} "Buy it again" (signed-in shoppers): filled after load from /account/buy-again; stays hidden for
+   signed-out shoppers or when they have no past orders, so the cached home page is the same for everyone. {% endcomment %}
+<section class="cs-wrap cs-rail cs-again" data-buy-again="{{ '/account/buy-again' | url }}" aria-labelledby="again-{{ block.id | default: 'b' }}" hidden>
+  <h2 id="again-{{ block.id | default: 'b' }}">{{ settings.heading | default: 'Buy it again' }}</h2>
+  <ul class="cs-rail__list" data-buy-again-list></ul>
+</section>
+
+{% schema %}
+{
+  "name": "Buy it again",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Buy it again"
+    }
+  ]
+}
+{% endschema %}

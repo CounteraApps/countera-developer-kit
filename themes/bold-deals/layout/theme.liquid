@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ seo.title }}</title>
+  <meta name="description" content="{{ seo.description }}">
+  <link rel="canonical" href="{{ seo.canonical }}">
+  {% if seo.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ store.name }}">
+  <meta property="og:title" content="{{ seo.title }}">
+  <meta property="og:description" content="{{ seo.description }}">
+  <meta property="og:url" content="{{ seo.canonical }}">
+  {% if seo.image %}<meta property="og:image" content="{{ seo.image }}"><meta name="twitter:card" content="summary_large_image">{% endif %}
+  <script type="application/ld+json" nonce="{{ nonce }}">{{ seo.jsonld | raw }}</script>
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+  {% if template == 'product' %}<link rel="stylesheet" href="{{ 'product.css' | asset_url }}">{% endif %}
+  {% if template == 'delivery' or template == 'delivery-done' or template == 'pickup-sent' %}<link rel="stylesheet" href="{{ 'checkout.css' | asset_url }}">{% endif %}
+  {% if template == 'cart' %}<link rel="stylesheet" href="{{ 'cart.css' | asset_url }}">{% endif %}
+  {% if template == 'collection' or template == 'search' %}<link rel="stylesheet" href="{{ 'collection.css' | asset_url }}">{% endif %}
+  {% case settings.font %}{% when 'system' %}{% when 'serif' %}{% when 'nunito' %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap">{% else %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">{% endcase %}
+  <style>:root{--brand:{{ settings.brandColor }};--accent:{{ settings.accentColor }};--ground:{{ settings.ground }};--radius:{{ settings.radius }};--on-brand:{{ settings.onBrand | default: '#ffffff' }};--brand-text:{{ settings.brandText | default: settings.brandColor }}}body{font-family:{{ settings.fontStack | raw }}}</style>
+  {% area 'head' %}
+</head>
+<body data-base="{{ base_path }}" data-store="{{ link_store }}">
+  <a class="cs-skip" href="#main">Skip to content</a>
+  {% area 'body.start' %}
+  {% if previewing %}<div class="cs-preview" role="status">Preview of unpublished changes — shoppers don't see this yet.</div>{% endif %}
+  {% area 'header.above' %}
+  <header class="cs-header">{% area 'header' %}</header>
+  {% area 'header.below' %}
+  <main id="main" tabindex="-1">
+    {% area 'main.above' %}
+    {% area main_area %}
+    {% area 'main.below' %}
+  </main>
+  {% area 'footer.above' %}
+  <footer class="cs-footer">{% area 'footer' %}</footer>
+  {% area 'footer.below' %}
+  {% unless template == 'cart' or template == 'product' or template == 'delivery' or template == 'delivery-done' or template == 'pickup-sent' %}<a class="cs-cartbar" href="{{ '/cart' | url }}" data-cart-bar hidden><span data-cart-bar-text></span><strong>View list →</strong></a>{% endunless %}
+  <nav class="cs-tabbar" aria-label="Main">
+    <a href="{{ '/' | url }}"{% if template == 'index' %} aria-current="page"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+    <a href="{{ '/departments' | url }}"{% if template == 'departments' %} aria-current="page"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Aisles</a>
+    {% if three_d_url %}<a href="{{ three_d_url }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>3D store</a>{% else %}<a href="{{ '/search' | url }}"{% if template == 'search' %} aria-current="page"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>{% endif %}
+    <a href="{{ '/deals' | url }}"{% if template == 'deals' %} aria-current="page"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>Deals</a>
+    <a href="{{ '/cart' | url }}"{% if template == 'cart' %} aria-current="page"{% endif %}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Cart <b class="cs-count" data-cart-count hidden></b></a>
+  </nav>
+  <script src="{{ 'cart-count.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'img-fallback.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'islands.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'barcode-scan.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'countdown.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  {% if template == 'product' %}<script src="{{ 'product.js' | asset_url }}" defer nonce="{{ nonce }}"></script>{% endif %}
+  <script src="{{ 'video.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'shopper.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'cart-drawer.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'shop-inplace.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'search-suggest.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  <script src="{{ 'saved.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  {% if template == 'index' %}<script src="{{ 'buy-again.js' | asset_url }}" defer nonce="{{ nonce }}"></script>{% endif %}
+  {% if template == 'cart' %}<script src="{{ 'cart-page.js' | asset_url }}" defer nonce="{{ nonce }}"></script>{% endif %}
+  {% if template == 'collection' %}<script src="{{ 'brand-find.js' | asset_url }}" defer nonce="{{ nonce }}"></script>{% endif %}
+  {% if template == 'collection' %}<script src="{{ 'auto-apply.js' | asset_url }}" defer nonce="{{ nonce }}"></script>{% endif %}
+  {% area 'body.end' %}
+  {% area 'overlay' %}
+  {% if has_plugins %}
+  <script type="application/json" id="cs-plugins">{{ plugins_json | raw }}</script>
+  <div id="cs-consent" class="cs-consent" role="dialog" aria-label="Cookies" hidden>
+    <p>We use cookies for live chat and to understand how the store is used. You choose.</p>
+    <div><button type="button" data-consent="none">Only necessary</button><button type="button" data-consent="all">Accept</button></div>
+  </div>
+  <script src="{{ 'consent.js' | asset_url }}" defer nonce="{{ nonce }}"></script>
+  {% endif %}
+</body>
+</html>

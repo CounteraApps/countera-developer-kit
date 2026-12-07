@@ -1,0 +1,4 @@
+{"id":"spend-save","name":"Spend & Save (online discount)","version":"0.2.0","function":"discount.calculate",
+ "description":"Spend at least the minimum online and save a fixed amount.",
+ "settings":[{"name":"minimum","label":"Spend at least ($)","type":"number","default":"50","min":"1","max":"10000","step":"0.01"},
+             {"name":"off","label":"Take off ($)","type":"number","default":"5","min":"0.01","max":"1000","step":"0.01"}]}

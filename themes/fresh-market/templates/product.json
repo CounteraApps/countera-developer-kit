@@ -1,0 +1,39 @@
+{
+  "layout": "theme",
+  "mainArea": "product.sections",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "highlight": "Free pickup",
+          "text": "· ready in 2 hours · prices for your store",
+          "linkText": "See this week's deals",
+          "link": "/deals"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "product.sections": [
+      {
+        "type": "product-main",
+        "settings": {}
+      },
+      {
+        "type": "product-reviews",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

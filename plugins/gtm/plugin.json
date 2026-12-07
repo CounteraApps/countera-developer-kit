@@ -1,0 +1,11 @@
+{
+  "id": "gtm",
+  "name": "Google Tag Manager",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "pixel",
+  "consent": "analytics",
+  "origins": { "script": ["https://www.googletagmanager.com"], "connect": ["https://www.googletagmanager.com"] },
+  "settings": [{ "key": "containerId", "label": "Container ID", "pattern": "^GTM-[A-Z0-9]{4,10}$", "example": "GTM-AB12CD" }],
+  "loader": { "evergreen": "vendor tag changes without notice; cannot be hash-pinned (SRI)", "src": "https://www.googletagmanager.com/gtm.js?id={containerId}", "init": "gtm" }
+}

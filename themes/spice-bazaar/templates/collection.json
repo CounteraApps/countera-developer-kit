@@ -1,0 +1,32 @@
+{
+  "layout": "theme",
+  "mainArea": "collection.sections",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Festival favourites in store \u00b7 Free pickup in 2 hours"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "collection.sections": [
+      {
+        "type": "collection-grid",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{% assign base = '/collections/' | append: collection.handle %}
+<section class="cs-wrap cs-search-page">
+  <nav aria-label="Breadcrumb" class="cs-crumbs"><a href="{{ '/' | url }}">Home</a> ›{% if collection.parent %} <a href="{{ '/collections/' | append: collection.parent.slug | url }}">{{ collection.parent.name }}</a> ›{% endif %} <span>{{ collection.title }}</span></nav>
+  {% assign q = collection.filters.q | default: '' %}
+  {% capture sort_form %}
+      <form class="cs-sort __CLS__" method="get" action="{{ base | url }}" data-autosubmit>
+        {% if collection.view == 'list' %}<input type="hidden" name="view" value="list">{% endif %}
+        {% if link_store %}<input type="hidden" name="store" value="{{ link_store }}">{% endif %}
+        {% if q != '' %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+        {% for b in collection.filters.brands %}<input type="hidden" name="brand" value="{{ b }}">{% endfor %}
+        {% for z in collection.filters.sizes %}<input type="hidden" name="size" value="{{ z }}">{% endfor %}
+        {% if collection.filters.inStock %}<input type="hidden" name="in_stock" value="1">{% endif %}
+        {% if collection.filters.deals %}<input type="hidden" name="deals" value="1">{% endif %}
+        {% if collection.filters.memberPrice %}<input type="hidden" name="member" value="1">{% endif %}
+        {% if collection.filters.minPrice %}<input type="hidden" name="min" value="{{ collection.filters.minPrice }}">{% endif %}
+        {% if collection.filters.maxPrice %}<input type="hidden" name="max" value="{{ collection.filters.maxPrice }}">{% endif %}
+        <label for="__ID__">Sort</label>
+        <select id="__ID__" name="sort">
+          <option value="featured"{% if collection.filters.sort == 'featured' %} selected{% endif %}>Best match</option>
+          <option value="price_asc"{% if collection.filters.sort == 'price_asc' %} selected{% endif %}>Price: low to high</option>
+          <option value="price_desc"{% if collection.filters.sort == 'price_desc' %} selected{% endif %}>Price: high to low</option>
+          <option value="name"{% if collection.filters.sort == 'name' %} selected{% endif %}>Name</option>
+        </select>
+        <button type="submit" data-apply>Apply</button>
+      </form>
+  {% endcapture %}
+  <div class="cs-coll__head">
+    <div>
+      <h1>{% if q != '' %}Results for “{{ q }}”{% else %}{{ collection.title }}{% endif %}</h1>
+      <p class="cs-note">{{ collection.total }} {% if collection.total == 1 %}product{% else %}products{% endif %}{% if q != '' %} in {{ collection.title }} · <a href="{{ '/search?q=' | append: q | url }}">search all aisles instead</a>{% elsif collection.weighed %} · items priced by the lb are weighed at pickup{% endif %}</p>
+    </div>
+    <div class="cs-coll__tools">
+      {{ sort_form | replace: '__ID__', 'sort' | replace: '__CLS__', 'cs-sort--head' | raw }}
+      <div class="cs-viewtoggle" role="group" aria-label="View">
+        <a href="{{ base | append: '?' | append: collection.filter_query | append: 'view=grid' | url }}" aria-label="Grid view"{% if collection.view == 'grid' %} aria-current="true"{% endif %}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></a>
+        <a href="{{ base | append: '?' | append: collection.filter_query | append: 'view=list' | url }}" aria-label="List view"{% if collection.view == 'list' %} aria-current="true"{% endif %}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a>
+      </div>
+    </div>
+  </div>
+  {% if collection.related.size > 0 %}
+  <nav class="cs-related cs-related--top" aria-label="Related searches"><span>Related:</span>
+    <ul>{% for r in collection.related %}<li><a href="{{ r.href | url }}">{{ r.label }}</a></li>{% endfor %}</ul></nav>
+  {% endif %}
+
+  {% area 'collection.header' %}
+  {% if collection.children.size > 0 %}
+  <ul class="cs-subcats" aria-label="Sub-categories">
+    {% for c in collection.children %}<li><a href="{{ '/collections/' | append: c.slug | url }}"><span class="cs-subcat__mark cs-tile__mark--{{ forloop.index | modulo: 8 }}" aria-hidden="true">{{ c.name | initial }}</span><span>{{ c.name }}</span></a></li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if collection.chips.size > 0 %}
+  <ul class="cs-chips" aria-label="Applied filters">
+    {% for c in collection.chips %}<li><a href="{{ base | append: '?' | append: c.query | url }}" aria-label="Remove {{ c.label }}">{{ c.label }} ×</a></li>{% endfor %}
+    <li><a class="cs-chips__clear" href="{{ base | url }}">Clear all</a></li>
+  </ul>
+  {% endif %}
+
+  <div class="cs-coll">
+    {% comment %} filters column {% endcomment %}
+    <div class="cs-filterbar">
+    <details class="cs-filters" data-filters>
+      <summary>Filters{% if collection.chips.size > 0 %} · {{ collection.chips.size }}{% endif %}</summary>
+      <div class="cs-filters__head"><h2>Filters</h2>{% if collection.chips.size > 0 %}<a href="{{ base | url }}">Clear all</a>{% endif %}</div>
+      {% area 'collection.filters.top' %}
+      <form method="get" action="{{ base | url }}" data-autosubmit>
+        {% if link_store %}<input type="hidden" name="store" value="{{ link_store }}">{% endif %}
+        {% if q != '' %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+        {% if collection.view == 'list' %}<input type="hidden" name="view" value="list">{% endif %}
+        <input type="hidden" name="sort" value="{{ collection.filters.sort }}">
+        {% unless collection.hide.inStock %}<label class="cs-switch"><span>In stock at my store <small>({{ collection.facets.inStock }})</small></span><input type="checkbox" role="switch" name="in_stock" value="1"{% if collection.filters.inStock %} checked{% endif %}><span class="cs-switch__track" aria-hidden="true"></span></label>{% endunless %}
+        {% if collection.children.size > 0 %}<fieldset class="cs-filters__cats">
+          <legend>Category</legend>
+          <ul>{% for c in collection.children %}<li><a href="{{ '/collections/' | append: c.slug | url }}">{{ c.name }}{% if c.productCount %}<span>{{ c.productCount }}</span>{% endif %}</a></li>{% endfor %}</ul>
+        </fieldset>{% endif %}
+        {% unless collection.hide.deals and collection.hide.memberPrice %}<fieldset>
+          <legend>Savings</legend>
+          {% unless collection.hide.deals %}<label><input type="checkbox" name="deals" value="1"{% if collection.filters.deals %} checked{% endif %}> On deal ({{ collection.facets.deals }})</label>{% endunless %}
+          {% unless collection.hide.memberPrice %}<label><input type="checkbox" name="member" value="1"{% if collection.filters.memberPrice %} checked{% endif %}> Member price ({{ collection.facets.memberPrice }})</label>{% endunless %}
+        </fieldset>{% endunless %}
+        {% unless collection.hide.price %}<fieldset>
+          <legend>Price</legend>
+          <div class="cs-price">
+            <label>Min <input type="number" name="min" min="0" step="1" inputmode="decimal" value="{{ collection.filters.minPrice }}" placeholder="{{ collection.facets.priceMin }}"></label>
+            <label>Max <input type="number" name="max" min="0" step="1" inputmode="decimal" value="{{ collection.filters.maxPrice }}" placeholder="{{ collection.facets.priceMax }}"></label>
+          </div>
+        </fieldset>{% endunless %}
+        {% if collection.facets.sizes.size > 0 %}
+        <fieldset>
+          <legend>Pack size</legend>
+          {% for z in collection.facets.sizes %}<label><input type="checkbox" name="size" value="{{ z.name }}"{% if z.selected %} checked{% endif %}> {{ z.name }} ({{ z.count }})</label>{% endfor %}
+        </fieldset>
+        {% endif %}
+        {% if collection.facets.brands.size > 0 %}
+        <fieldset data-brand-filter>
+          <legend>Brand</legend>
+          {% if collection.facets.brands.size > 6 %}<input type="search" class="cs-brand-find" placeholder="Find a brand" aria-label="Find a brand" data-brand-find hidden>{% endif %}
+          {% for b in collection.facets.brands %}<label><input type="checkbox" name="brand" value="{{ b.name }}"{% if b.selected %} checked{% endif %}> {{ b.name }} ({{ b.count }})</label>{% endfor %}
+        </fieldset>
+        {% endif %}
+        <button type="submit" class="cs-btn" data-apply>Show results</button>
+      </form>
+      {% area 'collection.filters.bottom' %}
+    </details>
+    {{ sort_form | replace: '__ID__', 'sort-bar' | replace: '__CLS__', 'cs-sort--bar' | raw }}
+    {% if collection.quick.size > 0 %}<ul class="cs-quick" aria-label="Quick filters">{% for t in collection.quick %}<li><a href="{{ base | append: '?' | append: t.query | url }}" {% if t.active %} aria-current="true"{% endif %}>{{ t.label }}</a></li>{% endfor %}</ul>{% endif %}
+    </div>
+
+    <div>
+      {% if collection.error %}<p class="cs-note">Products are having trouble loading. Please try again in a moment.</p>{% endif %}
+      {% if collection.total == 0 and collection.error != true %}
+        {% if collection.chips.size > 0 %}<p class="cs-note">No products match these filters. <a href="{{ base | url }}">Clear filters</a></p>
+        {% else %}<p class="cs-note">Nothing in {{ collection.title }} at this store right now.{% if collection.children.size > 0 %} Try one of the sections above.{% endif %}</p>{% endif %}
+      {% endif %}
+      {% area 'collection.results.top' %}
+      <ul class="cs-grid{% if collection.view == 'list' %} cs-grid--list{% endif %}">
+        {% for p in collection.items %}{% if forloop.first and q != '' and collection.filters.sort == 'featured' and collection.items.size > 2 %}{% assign best = true %}{% else %}{% assign best = false %}{% endif %}{% render 'product-card', p: p, return_to: return_to, link_store: link_store, three_d_url: three_d_url, look: look, stock_pill: true, best: best %}
+        {% if forloop.index == 8 and forloop.length > 8 %}<li class="cs-between">{% area 'collection.results.between' %}</li>{% endif %}{% endfor %}
+      </ul>
+      {% area 'collection.results.bottom' %}
+      {% if collection.more %}
+      {% assign shown_pct = collection.items.size | times: 100 | divided_by: collection.total %}
+      <div class="cs-more">
+        <span class="cs-note">Showing {{ collection.items.size }} of {{ collection.total }}</span>
+        <span class="cs-more__bar" aria-hidden="true"><span style="width: {{ shown_pct }}%"></span></span>
+        <a class="cs-btn cs-btn--outline" href="{{ base | append: '?' | append: collection.filter_query | append: collection.view_query | append: 'show=' | append: collection.more | url }}">Load more</a>
+      </div>
+      {% endif %}
+      {% if collection.show <= 24 or collection.more == nil %}
+      <nav class="cs-pager" aria-label="Pages">
+        {% if collection.prev != nil %}<a href="{{ base | append: '?' | append: collection.filter_query | append: collection.view_query | append: 'page=' | append: collection.prev | url }}">‹ Previous</a>{% endif %}
+        {% if collection.next != nil and collection.show <= 24 %}<a href="{{ base | append: '?' | append: collection.filter_query | append: collection.view_query | append: 'page=' | append: collection.next | url }}">Next ›</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</section>

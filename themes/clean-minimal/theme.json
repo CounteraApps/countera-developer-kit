@@ -1,0 +1,13 @@
+{
+  "name": "clean-minimal",
+  "displayName": "Clean Minimal",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "description": "Quiet and modern: white space, thin lines, product photos first.",
+  "settings": {
+    "brandColor": "#111827",
+    "accentColor": "#2563EB",
+    "ground": "#FFFFFF",
+    "radius": "6px"
+  }
+}

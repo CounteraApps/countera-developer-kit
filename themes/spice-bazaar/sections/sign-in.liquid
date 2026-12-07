@@ -1,0 +1,32 @@
+{% comment %} Shopper sign-in (F16): a one-time code by text or email. No password; the session is the store's
+   own HttpOnly cookie. Errors come back on the same page. {% endcomment %}
+<section class="cs-wrap cs-signin">
+  <h1>Sign in</h1>
+  {% if signin.unavailable %}
+    <p class="cs-note">Signing in isn't available for this store yet.</p>
+  {% else %}
+    {% if signin.error %}<p class="cs-alert" role="alert">{{ signin.error }}</p>{% endif %}
+    {% if signin.step == 'code' %}
+      <p>We sent a code to <strong>{{ signin.who }}</strong>. It works for 5 minutes.</p>
+      <form method="post" action="{{ '/account/verify' | url }}" class="cs-signin__form">
+        <input type="hidden" name="who" value="{{ signin.who }}">
+        <input type="hidden" name="return_to" value="{{ signin.return_to }}">
+        <label for="code">Code</label>
+        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4,8}" maxlength="8" required autofocus>
+        <button type="submit" class="cs-btn">Sign in</button>
+      </form>
+      <form method="post" action="{{ '/account/send-code' | url }}" class="cs-signin__again">
+        <input type="hidden" name="who" value="{{ signin.who }}"><input type="hidden" name="return_to" value="{{ signin.return_to }}">
+        <button type="submit" class="cs-link">Send a new code</button>
+      </form>
+    {% else %}
+      <p class="cs-note">Sign in to see your member prices and buy again from past orders.</p>
+      <form method="post" action="{{ '/account/send-code' | url }}" class="cs-signin__form">
+        <input type="hidden" name="return_to" value="{{ signin.return_to }}">
+        <label for="who">Mobile number or email</label>
+        <input id="who" name="who" autocomplete="username" maxlength="120" required value="{{ signin.who }}">
+        <button type="submit" class="cs-btn">Send me a code</button>
+      </form>
+    {% endif %}
+  {% endif %}
+</section>

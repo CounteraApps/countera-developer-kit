@@ -1,0 +1,24 @@
+{
+  "layout": "theme",
+  "mainArea": "account.sections",
+  "areas": {
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "account.sections": [
+      {
+        "type": "sign-in",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

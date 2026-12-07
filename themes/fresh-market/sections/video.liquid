@@ -1,0 +1,30 @@
+{% comment %} Video (R3): settings.url (a YouTube link), settings.title. Nothing loads from YouTube until the shopper
+   presses play (video.js swaps in the no-cookie player); without scripts the button is a plain link to YouTube. {% endcomment %}
+{% assign vid = videos[block.id] %}
+{% if vid %}
+<section class="cs-wrap cs-video" aria-label="{{ settings.title | default: 'Video' }}">
+  {% if settings.title %}<h2>{{ settings.title }}</h2>{% endif %}
+  <div class="cs-video__frame">
+    <a class="cs-video__play" href="https://www.youtube.com/watch?v={{ vid }}" data-video="{{ vid }}" data-title="{{ settings.title | default: 'Video' }}" rel="noopener" target="_blank">
+      <span aria-hidden="true">▶</span><span class="cs-sr">Play video: </span>{{ settings.title | default: 'Play video' }}</a>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Video (YouTube)",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "url",
+      "type": "url",
+      "label": "YouTube link"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{% comment %} Shoppable recipe (R3): settings.title, settings.intro, settings.serves, settings.skus (ingredients),
+   settings.steps (one per line). Ingredients are priced at the shopper's store; "Add all" posts a signed list. {% endcomment %}
+{% assign r = recipes[block.id] %}
+<section class="cs-wrap cs-recipe" aria-labelledby="recipe-{{ block.id }}">
+  <h2 id="recipe-{{ block.id }}">{{ settings.title | default: 'Recipe' }}</h2>
+  {% if settings.intro %}<p>{{ settings.intro }}</p>{% endif %}
+  {% if settings.serves %}<p class="cs-note">Serves {{ settings.serves }}</p>{% endif %}
+  <div class="cs-recipe__cols">
+    {% if r.items.size > 0 %}
+    <div>
+      <h3>Ingredients</h3>
+      <ul class="cs-recipe__items">
+        {% for p in r.items %}<li><a href="{{ '/products/' | append: p.sku | url }}">{{ p.name }}</a> <span class="cs-card__meta">{{ p.price | money }}</span></li>{% endfor %}
+      </ul>
+      {% if r.token %}<form method="post" action="{{ '/list/add' | url }}"><input type="hidden" name="l" value="{{ r.token }}">
+        <button type="submit" class="cs-btn">Add all {{ r.items.size }} to my list</button></form>{% endif %}
+    </div>
+    {% endif %}
+    {% assign steps = settings.steps | default: '' | newline_to_br | split: '<br />' %}
+    {% if settings.steps %}
+    <div>
+      <h3>Steps</h3>
+      <ol class="cs-recipe__steps">{% for s in steps %}{% assign t = s | strip %}{% if t != '' %}<li>{{ t }}</li>{% endif %}{% endfor %}</ol>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shoppable recipe",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Recipe name",
+      "default": "Mango lassi"
+    },
+    {
+      "id": "intro",
+      "type": "textarea",
+      "label": "Intro"
+    },
+    {
+      "id": "serves",
+      "type": "text",
+      "label": "Serves",
+      "default": "2"
+    },
+    {
+      "id": "skus",
+      "type": "text",
+      "label": "Ingredient SKUs (comma separated)"
+    },
+    {
+      "id": "steps",
+      "type": "textarea",
+      "label": "Steps (one per line)"
+    }
+  ]
+}
+{% endschema %}

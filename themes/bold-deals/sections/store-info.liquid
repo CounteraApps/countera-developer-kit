@@ -1,0 +1,37 @@
+{% comment %} Store info (R3): the shopper's store. settings.heading, settings.text (e.g. opening hours), settings.showMap. {% endcomment %}
+<section class="cs-wrap cs-storeinfo" aria-labelledby="storeinfo-{{ block.id }}">
+  <div>
+    <h2 id="storeinfo-{{ block.id }}">{{ settings.heading | default: 'Your store' }}</h2>
+    <p><strong>{{ here.name | default: store.name }}</strong>{% if here.address %}<br>{{ here.address }}{% endif %}</p>
+    {% if settings.text %}<p class="cs-note">{{ settings.text }}</p>{% endif %}
+  </div>
+  <p class="cs-storeinfo__links">
+    {% if settings.showMap and here.address %}<a class="cs-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ here.address | url_encode }}" rel="noopener" target="_blank">Directions</a>{% endif %}
+    {% if multi_store %}<a class="cs-link" href="{{ '/stores' | url }}">Change store</a>{% endif %}
+  </p>
+</section>
+
+{% schema %}
+{
+  "name": "Store info",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Your store"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Extra text (e.g. opening hours)"
+    },
+    {
+      "id": "showMap",
+      "type": "checkbox",
+      "label": "Show a Directions link",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

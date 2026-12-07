@@ -1,0 +1,23 @@
+{% comment %} Everyday Value product card: Save ribbon, photo, name, pack size, our price (member price struck through
+   the regular price when lower), unit price, aisle, Add to cart. {% endcomment %}
+{% assign sku_path = p.sku | url_encode %}<li class="cs-card cs-vcard">
+  {% if p.deal %}<span class="cs-vcard__ribbon">{{ p.deal.title }}</span>{% endif %}
+  <form class="cs-save" method="post" action="{{ '/saved/toggle' | url }}"><input type="hidden" name="sku" value="{{ p.sku }}"><input type="hidden" name="return_to" value="{{ return_to }}"><button type="submit" data-save="{{ p.sku }}" aria-pressed="{% if p.saved %}true{% else %}false{% endif %}" aria-label="Save {{ p.name }} for later"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.7 5c2 0 3.4 1.1 4.3 2.4h2C13.9 6.1 15.3 5 17.3 5c3.4 0 5.5 3.4 4.2 6.7C19.5 16.4 12 21 12 21z"/></svg></button></form><div class="cs-card__img">{% if p.imageUrl %}<img src="{{ p.imageUrl | image_url: 480 }}" alt="{{ p.name }}" loading="lazy" width="240" height="240">{% else %}<span class="cs-card__noimg" aria-hidden="true">{{ p.name | initial }}</span>{% endif %}</div>
+  <h3 class="cs-card__name"><a href="{{ '/products/' | append: sku_path | url }}">{{ p.name }}</a></h3>
+  {% if p.brand %}<p class="cs-card__meta">{{ p.brand }}</p>{% endif %}
+  {% if p.size %}<p class="cs-vcard__size"><span>Pack size</span><b>{{ p.size }}</b></p>{% endif %}
+  {% assign member = false %}{% if p.memberPrice and p.memberPrice < p.price and look.showMemberPrice != false %}{% assign member = true %}{% endif %}
+  <p class="cs-vcard__price">{% if member %}<b>{{ p.memberPrice | money }}</b><s><span class="cs-sr">Regular price </span>{{ p.price | money }}</s>{% else %}<b>{{ p.price | money }}</b>{% endif %}{% if p.soldByWeight %}<span> / lb</span>{% endif %}</p>
+  {% if member %}<p class="cs-vcard__member">Member price</p>{% endif %}
+  {% unless p.soldByWeight %}{% assign up = p.price | unit_price: p.size %}{% if up != '' %}<p class="cs-card__unit">{{ up }}</p>{% endif %}{% endunless %}
+  {% if p.stockLevel == 'OUT' %}<p class="cs-card__stock">Out of stock</p>{% elsif p.stockLevel == 'LOW' %}<p class="cs-card__stock">Only a few left</p>{% endif %}
+  {% if p.zoneCode and look.showAisle != false %}<p class="cs-card__aisle">Aisle {{ p.zoneCode }}{% if three_d_url %} · <a href="{{ three_d_url }}&amp;zone={{ p.zoneCode | url_encode }}">See on 3D shelf</a>{% endif %}</p>{% endif %}
+  {% if p.stockLevel != 'OUT' %}
+  <form class="cs-add" method="post" action="{{ '/cart/add' | url }}">
+    <input type="hidden" name="sku" value="{{ p.sku }}">
+    <input type="hidden" name="quantity" value="1">{% if p.soldByWeight %}<input type="hidden" name="weight" value="1">{% endif %}
+    <input type="hidden" name="return_to" value="{{ return_to }}">
+    <button type="submit" aria-label="Add {{ p.name }} to cart">{% if p.soldByWeight %}Add 1 lb{% else %}Add to cart{% endif %}</button>
+  </form>
+  {% endif %}
+</li>

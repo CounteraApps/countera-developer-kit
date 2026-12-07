@@ -1,0 +1,25 @@
+{% comment %} After "Send list": the pickup code, when and where, what happens next. {% endcomment %}
+<section class="cs-wrap cs-done" aria-labelledby="done-h">
+  <div class="cs-done__hero">
+    <span class="cs-done__tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span>
+    <h1 id="done-h">Your list is on its way to {{ here.name | default: store.name }}</h1>
+    <p>We'll text you when it's packed and ready.</p>
+  </div>
+  <div class="cs-done__code">
+    <span>Pickup code</span>
+    <b aria-label="Pickup code {{ pickup.code }}">{{ pickup.code }}</b>
+    <small>Show this at the counter</small>
+  </div>
+  <dl class="cs-done__facts">
+    {% if pickup.slotLabel != blank %}<div><dt>Pickup</dt><dd>{{ pickup.slotLabel }}</dd></div>{% endif %}
+    <div><dt>Store</dt><dd>{{ here.name | default: store.name }}{% if here.address %}<br><span>{{ here.address }}</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query={{ here.address | url_encode }}" rel="noopener" target="_blank">Directions</a>{% endif %}</dd></div>
+    <div><dt>Your list</dt><dd>{{ pickup.itemCount }} {% if pickup.itemCount == 1 %}item{% else %}items{% endif %} · about {{ pickup.total | money }}<br><span>Final price at pickup — weighed items are priced on the scale.</span></dd></div>
+  </dl>
+  <ol class="cs-done__next" aria-label="What happens next">
+    <li><b>The store packs your list</b><span>If something is out, they call the number you gave.</span></li>
+    <li><b>We text you when it's ready</b><span>Usually within 2 hours of your pickup time.</span></li>
+    <li><b>Show the code and pay</b><span>Card, cash or EBT at the counter.</span></li>
+  </ol>
+  {% area 'checkout.thank_you' %}
+  <div class="cs-done__actions"><a class="cs-done__primary" href="{{ '/' | url }}">Back to the store</a><a class="cs-done__secondary" href="{{ '/saved' | url }}">Your saved items</a></div>
+</section>

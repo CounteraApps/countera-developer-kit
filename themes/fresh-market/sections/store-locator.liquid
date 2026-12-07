@@ -1,0 +1,35 @@
+{% comment %} Store locator (R6): every store of the company, the shopper's first. settings.heading, settings.text (hours). {% endcomment %}
+<section class="cs-wrap cs-locator" aria-labelledby="locator-{{ block.id }}">
+  <h2 id="locator-{{ block.id }}">{{ settings.heading | default: 'Our stores' }}</h2>
+  {% if settings.text %}<p class="cs-note">{{ settings.text }}</p>{% endif %}
+  <ul class="cs-locator__list">
+    {% for s in all_stores %}
+    <li class="cs-locator__store{% if s.current %} is-current{% endif %}">
+      <p><strong>{{ s.name }}</strong>{% if s.current %} <span class="cs-chip">Your store</span>{% endif %}{% if s.address %}<br>{{ s.address }}{% endif %}</p>
+      <p class="cs-locator__links">
+        {% if s.address %}<a class="cs-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ s.address | url_encode }}" rel="noopener" target="_blank">Directions</a>{% endif %}
+        {% unless s.current %}<form method="post" action="{{ '/stores/pick' | url }}" class="cs-inline"><input type="hidden" name="store_id" value="{{ s.id }}"><input type="hidden" name="return_to" value="{{ return_to }}"><button type="submit" class="cs-link">Shop this store</button></form>{% endunless %}
+      </p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Store locator",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Our stores"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text (e.g. opening hours)"
+    }
+  ]
+}
+{% endschema %}

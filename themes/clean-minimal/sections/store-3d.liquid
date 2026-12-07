@@ -1,0 +1,32 @@
+{% comment %} 3D store band (design: "Virtual store promo · shown when 3D is on"). {% endcomment %}
+{% if three_d_url %}
+<section class="cs-wrap cs-f3d" aria-labelledby="walk-{{ block.id | default: '3d' }}">
+  <div class="cs-f3d__text">
+    <span class="cs-f3d__new">{{ settings.kicker | default: 'NEW' }}</span>
+    <h2 id="walk-{{ block.id | default: '3d' }}">{{ settings.heading | default: 'Walk our aisles from your sofa' }}</h2>
+    <p>{{ settings.text | default: 'The same shelves, the same prices as the store today. Pick products off the shelf and pick them up in 2 hours.' }}</p>
+    <a class="cs-f3d__btn" href="{{ three_d_url }}">{{ settings.buttonText | default: 'Enter the 3D store' }}</a>
+  </div>
+  <div class="cs-f3d__art" aria-hidden="true"><span class="cs-f3d__l"></span><span class="cs-f3d__r"></span><span class="cs-f3d__sign">AISLE 1</span></div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "3D store promo",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "default": "Walk our aisles from your sofa"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button text",
+      "default": "Enter the 3D store"
+    }
+  ]
+}
+{% endschema %}

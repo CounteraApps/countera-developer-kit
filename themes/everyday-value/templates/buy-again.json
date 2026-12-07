@@ -1,0 +1,12 @@
+{
+  "layout": "drawer",
+  "mainArea": "again.sections",
+  "areas": {
+    "again.sections": [
+      {
+        "type": "buy-again-list",
+        "settings": {}
+      }
+    ]
+  }
+}

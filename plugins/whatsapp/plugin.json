@@ -1,0 +1,19 @@
+{
+  "id": "whatsapp",
+  "name": "WhatsApp button",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "block",
+  "consent": "functional",
+  "origins": {},
+  "settings": [
+    { "key": "phone", "label": "WhatsApp number (country code, digits only)", "pattern": "^[1-9][0-9]{7,14}$", "example": "15105550123" }
+  ],
+  "blocks": [
+    { "name": "button", "label": "WhatsApp us", "areas": ["product.below_buy", "cart.below_items", "home.sections", "page.sections", "footer.above"],
+      "settings": [
+        { "id": "label", "type": "text", "label": "Button text", "default": "Order on WhatsApp" },
+        { "id": "message", "type": "text", "label": "Message we start with", "default": "Hi! I'd like to order" }
+      ] }
+  ]
+}

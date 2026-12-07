@@ -1,0 +1,35 @@
+{
+  "layout": "theme",
+  "mainArea": "collection.sections",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "highlight": "Free pickup",
+          "text": "· ready in 2 hours · prices for your store",
+          "linkText": "See this week's deals",
+          "link": "/deals"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "collection.sections": [
+      {
+        "type": "collection-grid",
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}

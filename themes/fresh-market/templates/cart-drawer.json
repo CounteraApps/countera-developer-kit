@@ -1,0 +1,9 @@
+{
+  "layout": "drawer",
+  "mainArea": "drawer.sections",
+  "areas": {
+    "drawer.sections": [
+      { "type": "cart-drawer", "settings": {} }
+    ]
+  }
+}

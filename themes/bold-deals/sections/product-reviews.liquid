@@ -1,0 +1,32 @@
+{% comment %} Product reviews (R6): approved reviews + average; signed-in shoppers write one (it waits for approval).
+  The page is the same for everyone (cached), so the form posts to /reviews, which asks a signed-out shopper to sign in. {% endcomment %}
+<section class="cs-wrap cs-reviews" id="reviews" aria-labelledby="reviews-{{ block.id }}">
+  <h2 id="reviews-{{ block.id }}">Reviews{% if reviews.count > 0 %} <span class="cs-reviews__avg">★ {{ reviews.average }} <small>({{ reviews.count }})</small></span>{% endif %}</h2>
+  {% if review_status == 'ok' %}<p class="cs-reviews__note" role="status">Thanks! Your review will show once the store has checked it.</p>{% endif %}
+  {% if review_status == 'invalid' %}<p class="cs-reviews__err" role="alert">Pick 1 to 5 stars.</p>{% endif %}
+  {% if review_status == 'error' %}<p class="cs-reviews__err" role="alert">We couldn't save your review just now — please try again.</p>{% endif %}
+  {% if reviews.count > 0 %}
+  <ul class="cs-reviews__list">
+    {% for r in reviews.reviews %}
+    <li><p><span class="cs-reviews__stars" aria-label="{{ r.rating }} out of 5">{% for i in (1..5) %}{% if i <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+      {% if r.title %} <strong>{{ r.title }}</strong>{% endif %}</p>
+      {% if r.body %}<p>{{ r.body | newline_to_br }}</p>{% endif %}
+      <p class="cs-note">{{ r.name }}</p></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="cs-note">No reviews yet — be the first.</p>{% endif %}
+  <details class="cs-reviews__write"{% if review_status == 'invalid' %} open{% endif %}>
+    <summary>Write a review</summary>
+    <form method="post" action="{{ '/reviews' | url }}">
+      <input type="hidden" name="sku" value="{{ product.sku }}">
+      <input type="hidden" name="return_to" value="{{ return_to }}">
+      <fieldset class="cs-reviews__rate"><legend>Your rating</legend>
+        {% for i in (1..5) %}<label><input type="radio" name="rating" value="{{ i }}" required> {{ i }}★</label>{% endfor %}
+      </fieldset>
+      <label>Title <input type="text" name="title" maxlength="120"></label>
+      <label>Review <textarea name="body" rows="4" maxlength="2000"></textarea></label>
+      <p class="cs-note">You'll be asked to sign in. Reviews show your first name and last initial.</p>
+      <button type="submit" class="cs-btn">Send review</button>
+    </form>
+  </details>
+</section>

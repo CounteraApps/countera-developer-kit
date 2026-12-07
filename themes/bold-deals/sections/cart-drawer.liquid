@@ -1,0 +1,55 @@
+{% comment %} Cart slider (opens from any cart button). Areas: drawer.above_items, drawer.below_items, drawer.below_total —
+   filled from CRM → Online Store → Pages → "Cart slider". {% endcomment %}
+<div class="cs-drawer__head">
+  <h2 id="cs-drawer-title">Your list{% unless cart.empty %} <span>({{ cart.itemCount }})</span>{% endunless %}</h2>
+  <button type="button" class="cs-drawer__close" data-drawer-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cs-drawer__body">
+  {% area 'drawer.above_items' %}
+  {% if cart.error %}<p class="cs-note" role="alert">{{ cart.error }}</p>{% endif %}
+  {% if cart.empty %}
+    <div class="cs-drawer__empty"><p>Your list is empty.</p><a class="cs-btn" href="{{ '/' | url }}" data-drawer-close>Start shopping</a></div>
+  {% else %}
+    {% if cart.missing.size > 0 %}<p class="cs-note">Some items are not sold at this store and were left out.</p>{% endif %}
+    <ul class="cs-drawer__lines">
+      {% for l in cart.lines %}
+      <li class="cs-drawer__line">
+        <div class="cs-drawer__img">{% if l.imageUrl %}<img src="{{ l.imageUrl | image_url: 160 }}" alt="" width="64" height="64" loading="lazy">{% else %}<span aria-hidden="true">{{ l.name | initial }}</span>{% endif %}</div>
+        <div class="cs-drawer__info">
+          <a href="{{ '/products/' | append: l.sku | url }}">{{ l.name }}</a>
+          <span class="cs-card__meta">{% if l.weight %}{{ l.unitPrice | money }} / lb{% else %}{% if l.size %}{{ l.size }} · {% endif %}{{ l.unitPrice | money }} each{% endif %}{% if l.memberApplied %} · <b class="cs-member-tag">Member</b>{% endif %}</span>
+          {% if l.deal %}<span class="cs-drawer__deal">{{ l.deal.title }}</span>{% endif %}
+          <div class="cs-drawer__qty">
+            {% if l.weight %}
+            <form method="post" action="{{ '/cart/update' | url }}" data-drawer-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="weight" value="{{ l.weight | minus: 0.25 }}"><button type="submit" aria-label="A quarter pound less {{ l.name }}">−</button></form>
+            <span aria-label="Pounds">{{ l.weight }} lb</span>
+            <form method="post" action="{{ '/cart/update' | url }}" data-drawer-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="weight" value="{{ l.weight | plus: 0.25 }}"><button type="submit" aria-label="A quarter pound more {{ l.name }}">+</button></form>
+            {% else %}
+            <form method="post" action="{{ '/cart/update' | url }}" data-drawer-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="quantity" value="{{ l.quantity | minus: 1 }}"><button type="submit" aria-label="One less {{ l.name }}">−</button></form>
+            <span aria-label="Quantity">{{ l.quantity }}</span>
+            <form method="post" action="{{ '/cart/update' | url }}" data-drawer-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="quantity" value="{{ l.quantity | plus: 1 }}"><button type="submit" aria-label="One more {{ l.name }}">+</button></form>
+            {% endif %}
+            <form method="post" action="{{ '/cart/update' | url }}" data-drawer-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="quantity" value="0"><button type="submit" name="remove" value="1" class="cs-link" aria-label="Remove {{ l.name }}">Remove</button></form>
+          </div>
+        </div>
+        <strong class="cs-drawer__price">{{ l.lineTotal | money }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+    {% area 'drawer.below_items' %}
+  {% endif %}
+</div>
+{% unless cart.empty %}
+<div class="cs-drawer__foot">
+  <dl>
+    <div><dt>Items ({{ cart.itemCount }})</dt><dd>{{ cart.subtotal | money }}</dd></div>
+    {% if cart.discount > 0 %}<div class="cs-drawer__save"><dt>You save</dt><dd>−{{ cart.discount | money }}</dd></div>{% endif %}
+    {% if cart.memberSavings > 0 %}<div class="cs-drawer__save"><dt>Member prices</dt><dd>−{{ cart.memberSavings | money }}</dd></div>{% endif %}
+    <div class="cs-drawer__total"><dt>Estimated total</dt><dd>{{ cart.total | money }}</dd></div>
+  </dl>
+  {% area 'drawer.below_total' %}
+  <a class="cs-drawer__go" href="{{ '/cart' | url }}">Choose pickup time &amp; send →</a>
+  {% if look.offerDelivery %}<a class="cs-drawer__deliver" href="{{ '/checkout/delivery' | url }}">Get it delivered →</a>{% endif %}
+  <button type="button" class="cs-drawer__more" data-drawer-close>Continue shopping</button>
+</div>
+{% endunless %}

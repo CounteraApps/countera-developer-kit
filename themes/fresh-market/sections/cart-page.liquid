@@ -1,0 +1,123 @@
+{% comment %} Pickup list page: items on the left (−/+ steppers, pounds for weighed items), a summary that stays in
+   view on the right with Pickup (time, name, phone, send) and Delivery. Areas: cart.above_items, cart.below_items,
+   cart.summary.below_total. {% endcomment %}
+<section class="cs-wrap cs-cartpage" data-cart-page>
+  <div class="cs-cartpage__head">
+    <h1>Your cart{% unless cart.empty %} <span>{{ cart.itemCount }} item{% if cart.itemCount != 1 %}s{% endif %}</span>{% endunless %}</h1>
+    <a class="cs-cartpage__more" href="{{ '/' | url }}">← Continue shopping</a>
+  </div>
+  {% unless cart.empty %}<p class="cs-note cs-cartpage__lede">Prices are this store's, checked again when the store packs your order.</p>{% endunless %}
+  {% area 'cart.above_items' %}
+  {% if cart.error %}<p class="cs-cartpage__alert" role="alert">{{ cart.error }}</p>{% endif %}
+  {% if cart.empty %}
+    <div class="cs-cartpage__empty">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <h2>Your list is empty</h2>
+      <p>Add products and pick them up at your store, ready in 2 hours.</p>
+      <a class="cs-cartpage__cta" href="{{ '/' | url }}">Start shopping</a>
+      <a class="cs-cartpage__link" href="{{ '/saved' | url }}">See your saved items</a>
+    </div>
+  {% else %}
+  <div class="cs-cartpage__grid">
+    <div class="cs-cartpage__items">
+      {% if cart.missing.size > 0 %}<p class="cs-cartpage__alert">Some items are not sold at this store and were left out.</p>{% endif %}
+      <ul class="cs-cartpage__lines">
+        {% for l in cart.lines %}
+        <li class="cs-cl">
+          <a class="cs-cl__img" href="{{ '/products/' | append: l.sku | url }}" tabindex="-1" aria-hidden="true">{% if l.imageUrl %}<img src="{{ l.imageUrl | image_url: 160 }}" alt="" width="88" height="88" loading="lazy">{% else %}<span>{{ l.name | initial }}</span>{% endif %}</a>
+          <div class="cs-cl__info">
+            <a class="cs-cl__name" href="{{ '/products/' | append: l.sku | url }}">{{ l.name }}</a>
+            {% assign meta = '' | split: '' %}{% if l.brand != blank %}{% assign meta = meta | push: l.brand %}{% endif %}{% if l.size != blank %}{% assign meta = meta | push: l.size %}{% endif %}
+            {% if meta.size > 0 %}<span class="cs-cl__meta">{{ meta | join: ' · ' }}</span>{% endif %}
+            <span class="cs-cl__unit">{% if l.weight %}{{ l.unitPrice | money }} / lb{% else %}{{ l.unitPrice | money }} each{% endif %}{% if l.memberApplied %} · <b class="cs-member-tag">Member price</b> <s>{{ l.regularPrice | money }}</s>{% endif %}</span>
+            {% if l.deal %}<span class="cs-cl__deal">{{ l.deal.title }}</span>{% endif %}
+            <div class="cs-cl__actions">
+              <div class="cs-stepper" role="group" aria-label="{% if l.weight %}Pounds{% else %}Quantity{% endif %} of {{ l.name }}">
+                {% if l.weight %}
+                <form method="post" action="{{ '/cart/update' | url }}" data-cart-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="weight" value="{{ l.weight | minus: 0.25 }}"><button type="submit" aria-label="A quarter pound less">−</button></form>
+                <output>{{ l.weight }} lb</output>
+                <form method="post" action="{{ '/cart/update' | url }}" data-cart-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="weight" value="{{ l.weight | plus: 0.25 }}"><button type="submit" aria-label="A quarter pound more">+</button></form>
+                {% else %}
+                <form method="post" action="{{ '/cart/update' | url }}" data-cart-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="quantity" value="{{ l.quantity | minus: 1 }}"><button type="submit" aria-label="One less">−</button></form>
+                <output>{{ l.quantity }}</output>
+                <form method="post" action="{{ '/cart/update' | url }}" data-cart-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="quantity" value="{{ l.quantity | plus: 1 }}"><button type="submit" aria-label="One more">+</button></form>
+                {% endif %}
+              </div>
+              <form method="post" action="{{ '/cart/update' | url }}" data-cart-form><input type="hidden" name="sku" value="{{ l.sku }}"><input type="hidden" name="quantity" value="0"><button type="submit" name="remove" value="1" class="cs-cl__remove" aria-label="Remove {{ l.name }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Remove</button></form>
+            </div>
+          </div>
+          <div class="cs-cl__total">
+            <b>{{ l.lineTotal | money }}</b>
+            {% if l.lineDiscount > 0 %}<span class="cs-cl__save">You save {{ l.lineDiscount | money }}</span>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% area 'cart.below_items' %}
+      <div class="cs-cartpage__links">
+      <form method="post" action="{{ '/saved/add-all' | url }}" class="cs-cartpage__saveall"><button type="submit" class="cs-linkbtn">Save all for later</button></form>
+      {% if cart.share_url %}<p class="cs-cartpage__share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><a href="{{ cart.share_url }}" data-share-list>Share this list</a> — anyone with the link can add these items to their own list.</p>{% endif %}
+      </div>
+    </div>
+
+    <aside class="cs-cartpage__side" id="checkout" aria-label="Order summary">
+      <div class="cs-sumcard">
+        <h2>Order summary</h2>
+        <dl class="cs-sumcard__rows">
+          <div><dt>Items ({{ cart.itemCount }})</dt><dd>{{ cart.subtotal | money }}</dd></div>
+          {% if cart.discount > 0 %}<div class="cs-sumcard__save"><dt>Savings</dt><dd>−{{ cart.discount | money }}</dd></div>{% endif %}
+          {% if cart.memberSavings > 0 %}<div class="cs-sumcard__save"><dt>Member prices</dt><dd>−{{ cart.memberSavings | money }}</dd></div>{% endif %}
+          {% if cart.deposit > 0 %}<div><dt>Bottle deposit</dt><dd>{{ cart.deposit | money }}</dd></div>{% endif %}
+          <div><dt>Tax{% if cart.taxUnavailable %} <small>(estimated at pickup)</small>{% endif %}</dt><dd>{{ cart.tax | money }}</dd></div>
+          <div class="cs-sumcard__total"><dt>Total</dt><dd>{{ cart.total | money }}</dd></div>
+        </dl>
+        {% for p in cart.promotions %}<p class="cs-sumcard__promo">✓ {{ p }}</p>{% endfor %}
+        {% area 'cart.summary.below_total' %}
+      </div>
+
+      <div class="cs-sumcard cs-slots" id="pickup">
+        <div class="cs-slots__head"><h2>Pickup at {{ here.name | default: store.name }}</h2><a href="{{ '/stores' | url }}">Change</a></div>
+        {% if cart.slots.size > 0 %}
+        {% assign days = cart.slots | map: 'day' | uniq %}
+        {% assign chosen_day = cart.chosen_slot.day | default: days.first %}
+        <form method="post" action="{{ '/cart/slot' | url }}" class="cs-slots__form" data-slot-form>
+          {% for d in days limit: 7 %}<input type="radio" class="cs-slots__d cs-slots__d{{ forloop.index }}" name="slot_day" id="slot-day-{{ forloop.index }}" value="{{ d }}"{% if d == chosen_day %} checked{% endif %}>{% endfor %}
+          <div class="cs-slots__tabs" role="presentation">{% for d in days limit: 7 %}<label for="slot-day-{{ forloop.index }}">{{ d }}</label>{% endfor %}</div>
+          <fieldset class="cs-slots__panels"><legend class="cs-sr">Pickup time</legend>
+            {% for d in days limit: 7 %}<div class="cs-slots__p cs-slots__p{{ forloop.index }}">
+              {% for sl in cart.slots %}{% if sl.day == d %}<label class="cs-slots__chip"><input type="radio" name="slot" value="{{ sl.start }}" data-autosubmit{% if cart.chosen_slot.start == sl.start %} checked{% endif %}><span>{{ sl.label }}</span></label>{% endif %}{% endfor %}
+            </div>{% endfor %}
+          </fieldset>
+          <noscript><button type="submit" class="cs-sumcard__small">Save time</button></noscript>
+        </form>
+        <p class="cs-sumcard__note">{% if cart.chosen_slot %}<span class="cs-sumcard__ok">✓ {{ cart.chosen_slot.day }}, {{ cart.chosen_slot.label }}</span> · {% endif %}Times are the store's local time</p>
+        {% else %}
+        <p class="cs-sumcard__note">This store isn't taking pickup times online yet — show this list at the store.</p>
+        {% endif %}
+        <form method="post" action="{{ '/cart/submit' | url }}" class="cs-sumcard__send" id="cs-send">
+          <label for="nm">Your name</label>
+          <input id="nm" name="name" autocomplete="name" required maxlength="80">
+          <label for="ph">Phone <small>(the store texts you when it's ready)</small></label>
+          <input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+          <button type="submit" class="cs-cartpage__cta"{% if cart.slots.size > 0 and cart.chosen_slot == nil %} disabled{% endif %}>Send list to the store</button>
+          {% if cart.slots.size > 0 and cart.chosen_slot == nil %}<p class="cs-sumcard__note">Choose a pickup time first.</p>{% endif %}
+        </form>
+        <p class="cs-cartpage__alts">{% if cart.share_url %}<a href="{{ cart.share_url }}" data-share-list>Share list</a>{% endif %}</p>
+      </div>
+
+      {% if look.offerDelivery %}
+      <div class="cs-sumcard cs-sumcard--deliver">
+        <div><h2>Prefer delivery?</h2><p class="cs-sumcard__note">Pay by card; delivery charge shown before you pay.</p></div>
+        <a class="cs-cartpage__alt" href="{{ '/checkout/delivery' | url }}">Get it delivered →</a>
+      </div>
+      {% endif %}
+      <p class="cs-sumcard__note cs-sumcard__fine">You pay at pickup — card, cash or EBT. Weighed items are priced on the scale.</p>
+    </aside>
+  </div>
+  <div class="cs-sendbar">
+    {% if cart.slots.size > 0 and cart.chosen_slot == nil %}<a href="#pickup" class="cs-sendbar__btn">Choose a pickup time</a>
+    {% else %}<button type="submit" form="cs-send" class="cs-sendbar__btn">Send list · {{ cart.total | money }}{% if cart.chosen_slot %} · ready {{ cart.chosen_slot.label }}{% endif %}</button>{% endif %}
+    <span>Pay at pickup — card, cash or EBT</span>
+  </div>
+  {% endif %}
+</section>

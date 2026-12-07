@@ -1,0 +1,43 @@
+{
+  "name": "@countera/cli",
+  "version": "1.0.0",
+  "description": "Build, check, preview and upload themes and plugins for Countera stores.",
+  "type": "module",
+  "bin": {
+    "countera": "bin/countera.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepack": "node scripts/bundle.js"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CounteraApps/countera-developer-kit.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://developers.countera.ai",
+  "files": [
+    "bin",
+    "src",
+    "renderer/src",
+    "themes",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/formbody": "^8.0.2",
+    "fastify": "5.12.8",
+    "liquidjs": "10.31.0",
+    "sharp": "0.33.5",
+    "axe-core": "4.10.3",
+    "jsdom": "25.0.1"
+  }
+}

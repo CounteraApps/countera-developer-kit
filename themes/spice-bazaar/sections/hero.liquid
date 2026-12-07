@@ -1,0 +1,84 @@
+{% comment %} Fresh Market hero (design: "Hero carousel + 2 tiles"): the first slide is the big brand-coloured card,
+   the next two are the side tiles on their own colours. Slides are edited in the page builder. {% endcomment %}
+{% assign slides = settings.slides %}
+{% if slides == blank %}{% assign slides = '' | split: '' %}{% endif %}
+{% if slides.size > 0 %}
+{% assign main = slides.first %}
+<section class="cs-wrap cs-fhero" aria-label="Featured">
+  <div class="cs-fhero__main">
+    {% if main.image %}<img class="cs-fhero__img" src="{{ main.image | image_url: 900 }}" alt="" fetchpriority="high">{% else %}<span class="cs-fhero__blob" aria-hidden="true"></span>{% endif %}
+    {% if main.eyebrow %}<span class="cs-fhero__eyebrow">{{ main.eyebrow }}</span>{% endif %}
+    <h1>{{ main.heading }}</h1>
+    {% if main.subheading %}<p>{{ main.subheading }}</p>{% endif %}
+    {% if main.buttonText %}<a class="cs-fhero__btn" href="{{ main.buttonLink | default: '/search' | url }}">{{ main.buttonText }}</a>{% endif %}
+  </div>
+  {% if slides.size > 1 %}
+  <div class="cs-fhero__side">
+    {% for sl in slides offset: 1 limit: 2 %}
+    <a class="cs-fhero__tile" href="{{ sl.buttonLink | default: '/search' | url }}" style="background:{{ sl.background | color: '#F0B429' }}">
+      {% if sl.eyebrow %}<span class="cs-fhero__kicker">{{ sl.eyebrow }}</span>{% endif %}
+      <b>{{ sl.heading }}</b>
+      <span>{{ sl.buttonText | default: 'Shop now' }} →</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% else %}
+<section class="cs-wrap cs-fhero"><div class="cs-fhero__main"><h1>{{ settings.heading }}</h1>{% if settings.subheading %}<p>{{ settings.subheading }}</p>{% endif %}{% if settings.buttonText %}<a class="cs-fhero__btn" href="{{ settings.buttonLink | default: '/search' | url }}">{{ settings.buttonText }}</a>{% endif %}</div></section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Banner slides",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "id": "eyebrow",
+          "type": "text",
+          "label": "Small text above"
+        },
+        {
+          "id": "heading",
+          "type": "text",
+          "label": "Heading",
+          "default": "New banner"
+        },
+        {
+          "id": "subheading",
+          "type": "text",
+          "label": "Text"
+        },
+        {
+          "id": "buttonText",
+          "type": "text",
+          "label": "Button text",
+          "default": "Shop now"
+        },
+        {
+          "id": "buttonLink",
+          "type": "url",
+          "label": "Button link",
+          "default": "/search"
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Image"
+        },
+        {
+          "id": "background",
+          "type": "color",
+          "label": "Background",
+          "default": "#E7F2EC"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

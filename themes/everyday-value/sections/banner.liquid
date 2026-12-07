@@ -1,0 +1,55 @@
+{% comment %} Banner (R3): one promotional strip. settings.heading, settings.text, settings.image (https URL), settings.imageAlt,
+   settings.buttonText / settings.buttonLink, settings.background. The image is lazy-loaded with fixed size so the page doesn't jump. {% endcomment %}
+{% assign img = settings.image | default: '' | strip %}{% assign scheme = img | slice: 0, 8 | downcase %}
+<section class="cs-wrap cs-banner{% if img != '' %} cs-banner--img{% endif %}" style="background:{{ settings.background | color: '#FFF1D6' }}">
+  <div class="cs-banner__text">
+    {% if settings.heading %}<h2>{{ settings.heading }}</h2>{% endif %}
+    {% if settings.text %}<p>{{ settings.text }}</p>{% endif %}
+    {% if settings.buttonText %}<a class="cs-btn" href="{{ settings.buttonLink | default: '/search' | url }}">{{ settings.buttonText }}</a>{% endif %}
+  </div>
+  {% if scheme == 'https://' and img.size < 600 %}<img class="cs-banner__img" src="{{ img }}" alt="{{ settings.imageAlt }}" width="480" height="240" loading="lazy" decoding="async">{% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Banner",
+  "settings": [
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Text"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button text"
+    },
+    {
+      "id": "buttonLink",
+      "type": "url",
+      "label": "Button link"
+    },
+    {
+      "id": "image",
+      "type": "image",
+      "label": "Image"
+    },
+    {
+      "id": "imageAlt",
+      "type": "text",
+      "label": "Image description"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Background",
+      "default": "#FFF1D6"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{
+  "id": "tawkto",
+  "name": "Tawk.to live chat",
+  "version": "1.0.0",
+  "apiVersion": "2027-01",
+  "type": "embed",
+  "consent": "functional",
+  "origins": {
+    "script": ["https://embed.tawk.to", "https://cdn.jsdelivr.net"],
+    "connect": ["https://*.tawk.to", "wss://*.tawk.to"],
+    "frame": ["https://*.tawk.to"],
+    "style": ["https://*.tawk.to"],
+    "font": ["https://*.tawk.to"]
+  },
+  "settings": [
+    { "key": "propertyId", "label": "Property ID", "pattern": "^[a-f0-9]{24}$", "example": "64a1b2c3d4e5f60718293a4b" },
+    { "key": "widgetId", "label": "Widget ID", "pattern": "^[a-z0-9]{6,16}$", "example": "default" }
+  ],
+  "loader": { "evergreen": "vendor widget changes without notice; cannot be hash-pinned (SRI)", "src": "https://embed.tawk.to/{propertyId}/{widgetId}", "init": "tawk" }
+}

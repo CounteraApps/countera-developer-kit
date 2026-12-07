@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "id": "brandColor",
+        "type": "color",
+        "label": "Brand colour",
+        "default": "#1F6B45"
+      },
+      {
+        "id": "accentColor",
+        "type": "color",
+        "label": "Deal colour",
+        "default": "#F0B429"
+      },
+      {
+        "id": "ground",
+        "type": "color",
+        "label": "Background",
+        "default": "#FAF7F0"
+      }
+    ]
+  },
+  {
+    "name": "Type and shape",
+    "settings": [
+      {
+        "id": "font",
+        "type": "select",
+        "label": "Font",
+        "default": "inter",
+        "options": [
+          {
+            "value": "system",
+            "label": "System"
+          },
+          {
+            "value": "inter",
+            "label": "Inter"
+          },
+          {
+            "value": "bricolage",
+            "label": "Bricolage"
+          },
+          {
+            "value": "nunito",
+            "label": "Nunito"
+          },
+          {
+            "value": "serif",
+            "label": "Serif"
+          }
+        ]
+      },
+      {
+        "id": "corners",
+        "type": "select",
+        "label": "Corners",
+        "default": "soft",
+        "options": [
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "soft",
+            "label": "Soft"
+          },
+          {
+            "value": "round",
+            "label": "Round"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "id": "logoUrl",
+        "type": "image",
+        "label": "Logo"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "id": "showUnitPrice",
+        "type": "checkbox",
+        "label": "Show unit price",
+        "default": true
+      },
+      {
+        "id": "showAisle",
+        "type": "checkbox",
+        "label": "Show the aisle",
+        "default": true
+      },
+      {
+        "id": "showMemberPrice",
+        "type": "checkbox",
+        "label": "Show member prices",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Checkout",
+    "settings": [
+      {
+        "id": "offerDelivery",
+        "type": "checkbox",
+        "label": "Offer delivery",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Announcement",
+    "settings": [
+      {
+        "id": "announcement",
+        "type": "text",
+        "label": "Announcement text"
+      }
+    ]
+  }
+]

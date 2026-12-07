@@ -1,0 +1,8 @@
+<div class="cs-wrap cs-vfoot">
+  <div><b class="cs-vfoot__name">{{ store.name }}</b><p>{{ settings.about | default: 'Everyday low prices on groceries and household needs. Order online, pick up in store.' }}</p></div>
+  <div><b>Shop</b><ul><li><a href="{{ '/deals' | url }}">This week's savings</a></li>{% for d in nav.items limit: 4 %}<li><a href="{{ '/collections/' | append: d.slug | url }}">{{ d.name }}</a></li>{% endfor %}</ul></div>
+  <div><b>Pickup</b><ul><li><a href="{{ '/cart' | url }}">Your cart</a></li><li><a href="{{ '/stores' | url }}">Choose your store</a></li>{% if three_d_url %}<li><a href="{{ three_d_url }}">3D store</a></li>{% endif %}</ul></div>
+  {% if here %}<div class="cs-vfoot__store"><b>Your store</b><p><strong>{{ here.name }}</strong>{% if here.address %}<br>{{ here.address }}{% endif %}{% if here.phone %}<br><a href="tel:{{ here.phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}">{{ here.phone }}</a>{% endif %}{% if settings.hours %}<br>{{ settings.hours }}{% endif %}</p>{% if here.address %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ here.address | url_encode }}" rel="noopener" target="_blank">Directions</a>{% endif %}</div>{% endif %}
+  <div><b>Account</b><ul><li><a href="{{ '/account/sign-in' | url }}">Sign in / Register</a></li><li><a href="{{ '/account' | url }}">Rewards</a></li></ul></div>
+</div>
+<div class="cs-wrap cs-vfoot__base">&copy; {{ store.name }} · {{ 'footer.powered' | t }}{% if settings.privacyUrl %} · <a href="{{ settings.privacyUrl | url }}">Privacy</a>{% endif %} <button type="button" class="cs-linkbtn" data-consent-open hidden>Cookie settings</button></div>

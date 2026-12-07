@@ -1,0 +1,22 @@
+<section class="cs-wrap cs-search-page">
+  {% if search.terms == blank %}
+    <h1>Search the store</h1>
+  {% else %}
+    <h1>{{ search.count }} results for “{{ search.terms }}”{% if search.dept != blank %} in {{ search.dept }}{% endif %}</h1>
+  {% endif %}
+  {% if search.error %}<p class="cs-note">Search is having trouble right now. Please try again in a moment.</p>{% endif %}
+  {% if search.terms != blank and search.count == 0 and search.error != true %}
+    <p class="cs-note">No products match. Try a shorter word or a brand name.</p>
+    {% area 'search.no_results' %}
+  {% endif %}
+  {% if search.depts.size > 0 %}{% assign qe = search.terms | url_encode %}
+  <ul class="cs-subcats cs-aisles" aria-label="Narrow by department">
+    <li><a href="{{ '/search?q=' | append: qe | url }}"{% if search.dept == blank %} aria-current="true"{% endif %}>All ({{ search.total }})</a></li>
+    {% for d in search.depts %}{% assign dn = d.name | url_encode %}<li><a href="{{ '/search?q=' | append: qe | append: '&dept=' | append: dn | url }}"{% if search.dept == d.name %} aria-current="true"{% endif %}>{{ d.name }} ({{ d.count }})</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+  <h2 class="cs-sr">Products</h2>
+  <ul class="cs-grid">
+    {% for p in search.results %}{% render 'product-card', p: p, return_to: return_to, link_store: link_store, three_d_url: three_d_url, look: look %}{% endfor %}
+  </ul>
+</section>

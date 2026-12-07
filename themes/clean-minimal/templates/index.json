@@ -1,0 +1,81 @@
+{
+  "layout": "theme",
+  "areas": {
+    "header.above": [
+      {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Free pickup \u00b7 ready in 2 hours"
+        }
+      }
+    ],
+    "header": [
+      {
+        "type": "site-header",
+        "settings": {}
+      }
+    ],
+    "home.sections": [
+      {
+        "type": "hero",
+        "sort": 1,
+        "settings": {
+          "slides": [
+            {
+              "eyebrow": "",
+              "heading": "Groceries, simply.",
+              "subheading": "Everything your store stocks, at its own prices.",
+              "buttonText": "Start shopping",
+              "buttonLink": "/search",
+              "background": "#F3F4F6"
+            }
+          ]
+        }
+      },
+      {
+        "type": "buy-again",
+        "id": "again",
+        "settings": {
+          "heading": "Buy it again"
+        },
+        "sort": 2
+      },
+      {
+        "type": "category-tiles",
+        "sort": 3,
+        "settings": {
+          "heading": "Shop by aisle"
+        }
+      },
+      {
+        "type": "product-rail",
+        "sort": 4,
+        "id": "deals",
+        "settings": {
+          "source": "deals",
+          "heading": "Weekend deals"
+        }
+      },
+      {
+        "type": "product-rail",
+        "sort": 5,
+        "id": "popular",
+        "settings": {
+          "source": "popular",
+          "heading": "Popular this week"
+        }
+      },
+      {
+        "type": "store-3d",
+        "sort": 6,
+        "settings": {}
+      }
+    ],
+    "footer": [
+      {
+        "type": "site-footer",
+        "settings": {}
+      }
+    ]
+  }
+}
